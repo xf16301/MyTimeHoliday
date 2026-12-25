@@ -23,7 +23,7 @@
     --serif:"Noto Serif SC","Songti SC",serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;overflow:hidden}
+  html,body{height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     background:var(--page-bg,#03050a);
     transition:background .9s ease;
@@ -63,10 +63,16 @@
   }
 
   /* ============ 骨架 ============ */
+  /* 内容按 1440×810 设计稿等比缩放：任何框架比例下都整体缩放，不重排不溢出 */
   .frame{
-    position:absolute;inset:0;
+    position:absolute;left:50%;top:50%;
+    width:1440px;height:810px;
+    margin:-405px 0 0 -720px;
+    transform:scale(var(--s,1));
+    transform-origin:center center;
+    container-type:size;
     display:flex;flex-direction:column;
-    padding:3.4cqh 3.6cqw;
+    padding:27.5px 51.8px;
   }
 
   /* ---------- 顶栏 ---------- */
@@ -240,19 +246,16 @@
   }
   .poem-s{font-size:1.75cqh;letter-spacing:.14em;color:rgba(242,246,251,.36)}
 
-  @media (max-aspect-ratio:1/1){
-    .tb-note{display:none}
-    .wx-city,.wx-hl{display:none}
-    .nextcard{width:min(62cqw,640px)}
-  }
-
   /* ============ 手机竖屏：纵向排版，一屏放得下 ============ */
   @media (orientation:portrait) and (max-width:860px){
     .stage{
       width:100vw;height:100vh;height:100dvh;
       aspect-ratio:auto;border-radius:0;box-shadow:none;
     }
-    .frame{padding:1.8vh 5vw;gap:0}
+    .frame{
+      left:0;top:0;width:100%;height:100%;margin:0;transform:none;
+      padding:1.8vh 5vw;gap:0;
+    }
     .topbar{height:auto;flex-direction:column;align-items:stretch;gap:1vh}
     .tb-left{justify-content:space-between}
     .tb-note{display:inline;font-size:2.6vw;letter-spacing:.14em}
@@ -975,6 +978,15 @@
     fctx.clearRect(0, 0, W, H);
     rockets.length = 0; sparks.length = 0; flashes.length = 0;
     buildStars();
+    fitFrame();
+  }
+
+  var frameEl = document.querySelector(".frame");
+  var DESIGN_W = 1440, DESIGN_H = 810;
+  function fitFrame(){
+    if (!frameEl) return;
+    var k = Math.min(W / DESIGN_W, H / DESIGN_H);
+    frameEl.style.setProperty("--s", Math.max(0.2, k).toFixed(4));
   }
 
   /* ================= 文字渲染 ================= */
