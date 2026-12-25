@@ -10,8 +10,8 @@
 <style>
   :root{
     --ink:#F2F6FB;
-    --dim:rgba(242,246,251,.56);
-    --dim-2:rgba(242,246,251,.38);
+    --dim:rgba(242,246,251,0.61);
+    --dim-2:rgba(242,246,251,0.43);
     --cyan:#6FD8FF;
     --gold:#FFD08A;
     --accent:#F23645;
@@ -57,7 +57,7 @@
 
   .scrim{
     position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;
-    background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.45) 60%,rgba(3,5,10,.7));
+    background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.30) 60%,rgba(3,5,10,.52));
   }
 
   /* ---------- 节日装饰：随主题切换 ---------- */
@@ -116,11 +116,11 @@
   .wicon{width:28.35px;height:28.35px;flex:none;color:#FFC24D}
   .wicon svg{width:100%;height:100%;display:block}
   .wx-tag{font-size:16.6px;font-weight:500;color:#EFF4FA}
-  .wx-city{font-size:14.17px;color:rgba(242,246,251,.34);letter-spacing:.1em;margin-left:4.05px}
+  .wx-city{font-size:14.17px;color:rgba(242,246,251,0.39);letter-spacing:.1em;margin-left:4.05px}
   .wx-temp{font-family:var(--num);font-size:20.25px;font-weight:600;color:#fff;line-height:1}
-  .wx-hl{font-family:var(--num);font-size:14.17px;color:rgba(242,246,251,.38)}
+  .wx-hl{font-family:var(--num);font-size:14.17px;color:rgba(242,246,251,0.43)}
   .wx-sep{width:1px;height:17.82px;background:rgba(255,255,255,.14)}
-  .wx-i{font-size:14.17px;color:rgba(242,246,251,.4);letter-spacing:.04em}
+  .wx-i{font-size:14.17px;color:rgba(242,246,251,0.45);letter-spacing:.04em}
   .wx-i b{font-family:var(--num);font-size:15.79px;font-weight:500;color:#9FDCFF;margin-left:.35em}
   .wx-i b.warm{color:#FFD08A}
 
@@ -159,9 +159,9 @@
 
   .daterow{display:flex;align-items:baseline;justify-content:center;margin-top:15px}
   .daterow .day{font-family:var(--num);font-size:40px;font-weight:700;color:#fff;line-height:1}
-  .daterow .wk{font-size:19px;color:rgba(242,246,251,.92);letter-spacing:.12em;margin-left:9px}
+  .daterow .wk{font-size:19px;color:rgba(242,246,251,0.95);letter-spacing:.12em;margin-left:9px}
   .daterow .sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.26);margin:0 13px;align-self:center}
-  .daterow .ym{font-size:19px;color:rgba(242,246,251,.56);letter-spacing:.08em}
+  .daterow .ym{font-size:19px;color:rgba(242,246,251,0.61);letter-spacing:.08em}
   .daterow .lun{font-size:19px;color:rgba(255,226,176,.8);letter-spacing:.08em}
 
   /* 节日：标题与天数并排，不再上下堆 */
@@ -189,10 +189,10 @@
     color:#F23645;color:var(--accent);letter-spacing:-.02em;
     font-variant-numeric:tabular-nums;
   }
-  .bignum span{font-size:21px;color:rgba(242,246,251,.5);letter-spacing:.14em;margin-left:8px}
+  .bignum span{font-size:21px;color:rgba(242,246,251,0.55);letter-spacing:.14em;margin-left:8px}
 
   .csub{display:flex;align-items:center;justify-content:center;margin-top:14px}
-  .csub-t{font-size:16px;color:rgba(242,246,251,.5);letter-spacing:.05em}
+  .csub-t{font-size:16px;color:rgba(242,246,251,0.55);letter-spacing:.05em}
 
   .fire-btn{
     display:inline-flex;align-items:center;
@@ -218,8 +218,8 @@
   }
   .nc-txt{display:flex;flex-direction:column;margin-right:auto;min-width:0}
   .nc-txt strong{font-size:18px;font-weight:600;color:#E9F0F8;letter-spacing:.06em}
-  .nc-txt s{text-decoration:none;font-size:13px;color:rgba(242,246,251,.4);letter-spacing:.06em;margin-top:3px}
-  .nc-days{font-size:13px;color:rgba(242,246,251,.42);letter-spacing:.06em;white-space:nowrap}
+  .nc-txt s{text-decoration:none;font-size:13px;color:rgba(242,246,251,0.45);letter-spacing:.06em;margin-top:3px}
+  .nc-days{font-size:13px;color:rgba(242,246,251,0.47);letter-spacing:.06em;white-space:nowrap}
   .nc-days b{font-family:var(--num);font-size:26px;font-weight:700;color:#fff;margin-right:3px;font-variant-numeric:tabular-nums}
 
   /* ---------- 底部 ---------- */
@@ -230,19 +230,19 @@
     font-family:var(--brush);font-size:30px;letter-spacing:.06em;line-height:1.3;
     color:rgba(255,246,228,.96);text-align:center;
   }
-  .poem-s{font-size:15px;letter-spacing:.14em;color:rgba(242,246,251,.38);margin-top:7px}
+  .poem-s{font-size:15px;letter-spacing:.14em;color:rgba(242,246,251,0.43);margin-top:7px}
 
   /* 信息带：节气 / 日出日落 / 周数 */
   .metalist{display:flex;align-items:center;justify-content:center;margin-top:15px}
-  .metalist .mi{display:inline-flex;align-items:baseline;font-size:14px;color:rgba(242,246,251,.42);letter-spacing:.06em;white-space:nowrap}
+  .metalist .mi{display:inline-flex;align-items:baseline;font-size:14px;color:rgba(242,246,251,0.47);letter-spacing:.06em;white-space:nowrap}
   .metalist .mi em{font-style:normal;margin-right:5px}
-  .metalist .mi b{font-family:var(--num);font-size:16px;font-weight:600;color:rgba(242,246,251,.82);margin-right:4px;font-variant-numeric:tabular-nums}
+  .metalist .mi b{font-family:var(--num);font-size:16px;font-weight:600;color:rgba(242,246,251,0.87);margin-right:4px;font-variant-numeric:tabular-nums}
   .metalist .mi u{text-decoration:none}
   .metalist .msep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.22);margin:0 13px;flex:none}
 
   /* 年度进度：一条细线，不做卡片 */
   .yearbar{display:flex;align-items:center;width:640px;margin-top:13px}
-  .yb-k{font-size:12px;letter-spacing:.14em;color:rgba(242,246,251,.32);white-space:nowrap}
+  .yb-k{font-size:12px;letter-spacing:.14em;color:rgba(242,246,251,0.37);white-space:nowrap}
   .yb-bar{flex:1;height:3px;margin:0 14px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
   .yb-bar i{
     display:block;height:100%;width:98.4%;border-radius:99px;
@@ -256,7 +256,7 @@
     text-align:center;
     font-family:var(--num);
     font-size:12px;letter-spacing:.2em;
-    color:rgba(242,246,251,.3);
+    color:rgba(242,246,251,0.35);
     padding-top:2px;
     white-space:nowrap;
   }
@@ -582,31 +582,31 @@
   /* ================= 国家法定节假日（普通上班族会放假的 7 个） ================= */
   var FEST_META = {
     yuandan : { name:"元旦", color:"#F23645", color2:"#FFB02E", tip:"新年的第一天", rule:"公历 1月1日",
-      sky:["#19050a","#25060d","#0a0203","rgba(242,54,69,.24)","rgba(250,170,60,.13)"],
+      sky:["#2c0811","#390914","#1d0609","rgba(242,54,69,.24)","rgba(250,170,60,0.16)"],
       stars:["#ffffff","#ffe9d2","#ffcfa6","#ffdadd"],
       fx:["#F23645","#FF6B6B","#FFB02E","#FFE0A3","#FFFFFF","#FB923C"] },
     chunjie : { name:"春节", color:"#F43F5E", color2:"#FF9A6C", tip:"岁首 · 团圆", rule:"农历 正月初一",
-      sky:["#1b0409","#26080f","#0b0204","rgba(244,63,94,.24)","rgba(240,150,50,.12)"],
+      sky:["#2f070f","#390c16","#1f050b","rgba(244,63,94,.24)","rgba(240,150,50,0.14)"],
       stars:["#ffffff","#ffe7d2","#ffc9a8","#ffd9e2"],
       fx:["#F43F5E","#FF8FA3","#FFD166","#FFE9A8","#FFFFFF","#FFB347"] },
     qingming: { name:"清明", color:"#34D399", color2:"#7FE8C0", tip:"踏青 · 追思", rule:"二十四节气",
-      sky:["#04130f","#071c17","#030a08","rgba(52,200,150,.18)","rgba(90,160,200,.10)"],
+      sky:["#08261e","#0b2f26","#081c16","rgba(52,200,150,.18)","rgba(90,160,200,0.12)"],
       stars:["#ffffff","#ddfff2","#c2f0e0","#e8fff8"],
       fx:["#34D399","#6EE7B7","#A7F3D0","#FFFFFF","#5EEAD4","#D9F99D"] },
     laodong : { name:"劳动节", color:"#FBBF24", color2:"#FCD34D", tip:"给自己放个假", rule:"公历 5月1日",
-      sky:["#150f03","#1e1605","#0a0702","rgba(251,191,36,.20)","rgba(150,105,25,.11)"],
+      sky:["#291d06","#322508","#1d1406","rgba(251,191,36,.20)","rgba(150,105,25,0.13)"],
       stars:["#ffffff","#fff2cf","#ffe6a8","#ffe9c2"],
       fx:["#FBBF24","#FDE047","#FCD34D","#FFFFFF","#FB923C","#FEF3C7"] },
     duanwu  : { name:"端午", color:"#22D3EE", color2:"#67E8F9", tip:"龙舟 · 粽香", rule:"农历 五月初五",
-      sky:["#03121c","#051c2a","#020a10","rgba(34,200,230,.20)","rgba(40,120,170,.11)"],
+      sky:["#051f31","#072a3f","#041725","rgba(34,200,230,.20)","rgba(40,120,170,.11)"],
       stars:["#ffffff","#d7fbff","#b8f2ff","#e6fdff"],
       fx:["#22D3EE","#67E8F9","#A5F3FC","#FFFFFF","#34D399","#FDE68A"] },
     zhongqiu: { name:"中秋", color:"#F59E0B", color2:"#FCD34D", tip:"月圆人团圆", rule:"农历 八月十五",
-      sky:["#110b04","#1d1408","#080502","rgba(245,170,60,.22)","rgba(200,150,60,.11)"],
+      sky:["#241708","#2f200d","#1b1006","rgba(245,170,60,.22)","rgba(200,150,60,0.13)"],
       stars:["#ffffff","#fff3d4","#ffe8b6","#ffe9d8"],
       fx:["#F59E0B","#FCD34D","#FDE68A","#FFFFFF","#FBBF24","#FEF9C3"] },
     guoqing : { name:"国庆", color:"#EF4444", color2:"#FCA5A5", tip:"山河同庆", rule:"公历 10月1日",
-      sky:["#180406","#22060a","#0b0203","rgba(239,68,68,.24)","rgba(250,200,60,.13)"],
+      sky:["#2c070b","#36090f","#1f0508","rgba(239,68,68,.24)","rgba(250,200,60,0.16)"],
       stars:["#ffffff","#ffe8c9","#ffd6a8","#ffd9d9"],
       fx:["#EF4444","#FCA5A5","#FDE047","#FFD166","#FFFFFF","#FB923C"] }
   };
