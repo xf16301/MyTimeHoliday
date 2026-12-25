@@ -239,6 +239,15 @@
     transition:width .6s ease;
   }
 
+  .ver{
+    text-align:center;
+    font-family:var(--num);
+    font-size:12px;letter-spacing:.2em;
+    color:rgba(242,246,251,.34);
+    padding-top:2px;
+    white-space:nowrap;
+  }
+  .bottom > .ver{margin-top:9px}
   .poem{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap}
   .poem-t{
     font-family:var(--brush);font-size:24.7px;letter-spacing:.07em;
@@ -338,6 +347,8 @@
     .stat .v{font-size:3.2vw}
     .stat .pct{font-size:3.4vw}
     .bar{height:.65vh;margin-top:.15vh}
+    .bottom > .ver{margin-top:1.1vh}
+    .ver{font-size:2.5vw;letter-spacing:.16em;padding-top:.2vh}
     .scrim{height:20%}
   }
 </style>
@@ -431,6 +442,7 @@
             <div class="bar"><i id="barFill"></i></div>
           </div>
         </div>
+        <div class="ver">v26.12.25.002</div>
       </footer>
     </div>
   </div>
