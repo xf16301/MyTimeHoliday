@@ -49,19 +49,22 @@
     background:linear-gradient(160deg,#070912 0%,#080b18 52%,#04060c 100%);
     box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 120px -40px rgba(0,0,0,.95);
   }
-  .layer{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+  .layer{position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:1}
   /* 天空氛围层：双缓冲交叉淡入，随节日整片换色 */
-  .sky{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+  .sky{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;z-index:0}
   .sky.on{opacity:1}
+  #starCv,#fwCv{transition:opacity 4s linear}
   #fwCv{pointer-events:none}
 
   .scrim{
     position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;
     background:linear-gradient(180deg,rgba(3,5,10,0),rgba(3,5,10,.06) 60%,rgba(3,5,10,.14));
+    z-index:2;
   }
 
   /* ---------- 节日装饰：随主题切换 ---------- */
-  .deco{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
+  .deco{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:2}
+  .deco{transition:opacity 4s linear;display:none}
   .deco .d{
     position:absolute;color:#FFC46B;color:var(--deco);
     opacity:0;visibility:hidden;
@@ -80,12 +83,12 @@
   /* ============ 骨架 ============ */
   /* 内容按 1440×810 设计稿等比缩放：任何框架比例下都整体缩放，不重排不溢出 */
   .frame{
-    position:absolute;left:50%;top:50%;
+    position:absolute;left:50%;top:50%;z-index:4;
     width:1440px;height:810px;
     margin:-405px 0 0 -720px;
     -webkit-transform-origin:center center;
     transform-origin:center center;
-    display:flex;flex-direction:column;
+    display:flex;flex-direction:column;align-items:center;
     padding:27.5px 51.8px;
   }
 
@@ -157,7 +160,11 @@
   .bigtime .cl{width:.26em;color:#5FCDF6;color:var(--accent);animation:colonPulse 2s steps(1,end) infinite}
   @keyframes colonPulse{0%,49%{opacity:1}50%,100%{opacity:.22}}
 
+  /* 日期行单独居中；烟花按钮在其下方另行居中一行 */
   .daterow{display:flex;align-items:baseline;justify-content:center;margin-top:15px}
+  .dr-main{display:flex;align-items:baseline;justify-content:center}
+  .btnrow{display:flex;align-items:center;justify-content:center;margin-top:14px}
+  .btnrow .fire-btn{margin-left:0}
   .daterow .day{font-family:var(--num);font-size:40px;font-weight:700;color:#fff;line-height:1}
   .daterow .wk{font-size:19px;color:rgba(242,246,251,0.95);letter-spacing:.12em;margin-left:9px}
   .daterow .sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.26);margin:0 13px;align-self:center}
@@ -216,16 +223,18 @@
     border-left:3px solid rgba(255,255,255,.42);
     transition:border-color .3s;
   }
-  .nc-txt{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+  .nc-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
   .nc-txt strong{font-size:18px;font-weight:600;color:#E9F0F8;letter-spacing:.06em}
   .nc-txt s{text-decoration:none;font-size:13px;color:rgba(242,246,251,0.62);letter-spacing:.06em;margin-top:3px}
-  .nc-days{font-size:13px;color:rgba(242,246,251,0.64);letter-spacing:.06em;white-space:nowrap}
-  .nc-days b{font-family:var(--num);font-size:26px;font-weight:700;color:#fff;margin-right:3px;font-variant-numeric:tabular-nums}
+  /* 下一节日：日期并入"剩多少天"块，紧贴在数字下方 */
+  .nc-days{display:flex;align-items:baseline;white-space:nowrap}
+  .nc-days b{font-family:var(--num);font-size:28px;font-weight:700;color:#fff;margin-right:3px;font-variant-numeric:tabular-nums}
+  .nc-days span{font-size:13px;color:rgba(242,246,251,0.62);letter-spacing:.12em}
 
   /* ---------- 底部 ---------- */
   .bottom{flex:none;display:flex;flex-direction:column;align-items:center;padding-bottom:3px}
 
-  .poem{display:flex;flex-direction:column;align-items:center}
+  .poem{display:flex;flex-direction:row;align-items:baseline;justify-content:center}
   .poem-t{
     font-family:var(--brush);font-size:30px;letter-spacing:.06em;line-height:1.3;
     color:rgba(255,246,228,.96);text-align:center;
@@ -257,10 +266,140 @@
     font-family:var(--num);
     font-size:12px;letter-spacing:.2em;
     color:rgba(242,246,251,0.35);
-    padding-top:2px;
+    padding-top:0;
     white-space:nowrap;
   }
-  .bottom > .ver{margin-top:10px}
+  .bottom > .ver{margin-top:12px}
+  .ver{margin-top:11px}
+
+  /* ===== 五大模块版式：天气 / 时间+日期 / 节日 / 诗句（1440×810，24 寸约 ×1.33） ===== */
+  .frame{padding:18px 40px 12px}
+  /* 六大模块：天气 / 时间 / 按钮 / 节日 / 诗词 / 年过，时间模块全局居中 */
+  .frame > .topbar{align-self:stretch}
+  .frame > .wxmod{margin-top:35px}
+  .frame > .mid{flex:none;margin-top:49px}
+  .frame > .btnrow{margin-top:11px}
+  .frame > .festmod{margin-top:11px}
+  .frame > .poem{margin-top:11px}
+  .frame > .yearbar{margin-top:11px}
+  .frame > .ver{margin-top:11px}
+
+  .topbar{height:40px}
+  .badge{font-size:21px;padding:5px 15px;border-radius:99px}
+  .badge i{width:9px;height:9px}
+  .tb-note{font-size:21px;letter-spacing:.16em}
+  .tb-left > * + *{margin-left:13px}
+
+  /* ① 天气：独立模块 */
+  .wxmod{
+    flex:none;align-self:center;
+    width:1200px;margin-top:10px;
+    padding:16px 34px;
+    border-radius:22px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.10);
+    text-align:center;
+  }
+  .wx-main{display:flex;align-items:center;justify-content:center}
+  .wx-main > * + *{margin-left:20px}
+  .wicon{width:52px;height:52px;flex:none}
+  .wx-city{font-size:22px;letter-spacing:.14em;color:rgba(242,246,251,.66)}
+  .wx-desc{font-size:32px;font-weight:800;color:#fff;letter-spacing:.04em}
+  .wx-therm{display:flex;align-items:baseline}
+  .wx-therm b{font-family:var(--num);font-size:78px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+  .wx-therm i{font-style:normal;font-family:var(--num);font-size:26px;font-weight:600;color:rgba(242,246,251,.8);margin-left:6px}
+  .wx-therm s{text-decoration:none;font-size:22px;color:rgba(242,246,251,.5);margin-left:20px;letter-spacing:.06em}
+  .wx-line{display:flex;align-items:center;justify-content:center;margin-top:8px;white-space:nowrap}
+  .wmi{font-size:20px;color:rgba(242,246,251,.6);letter-spacing:.06em;white-space:nowrap}
+  .wmi b{font-family:var(--num);font-size:21px;font-weight:700;color:rgba(246,250,255,.95);margin-left:4px;font-variant-numeric:tabular-nums}
+  .wmi em{font-style:normal}
+  .wsep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.22);margin:0 14px;flex:none}
+
+  /* ② 时间 + 日期：屏幕正中 */
+  .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0;flex:none}
+  .time-block{width:1100px;padding:0;
+    /* 底色与页面背景亮度差 ≤5%，只留极淡一层保证白字清晰 */
+    background:radial-gradient(52% 48% at 50% 50%,rgba(0,0,0,.045) 0%,rgba(0,0,0,.02) 55%,rgba(0,0,0,0) 100%)}
+  /* 时间块底衬 + 空白区域的节日元素（低透明度，居于文字之下，限制在各自容器内） */
+  .tbdeco{position:absolute;left:0;top:0;right:0;bottom:0;
+    pointer-events:none;overflow:hidden;z-index:0;
+    color:var(--deco);opacity:1}
+  .blank{position:absolute;left:0;top:0;right:0;bottom:0;
+    pointer-events:none;overflow:hidden;z-index:0;
+    color:var(--deco);opacity:1}
+  .tbdeco .g,.blank .g{position:absolute;display:block}
+  .tbdeco .g .fl,.blank .g .fl{display:block;width:100%;height:100%;
+    -webkit-animation:fltA 8s ease-in-out infinite alternate;
+    animation:fltA 8s ease-in-out infinite alternate}
+  .tbdeco .g .rt,.blank .g .rt{display:block;width:100%;height:100%}
+  .tbdeco .g svg,.blank .g svg{display:block;width:100%;height:100%}
+  .tbdeco .g .fl{-webkit-animation-name:fltB;animation-name:fltB}
+  @-webkit-keyframes fltA{
+    0%{-webkit-transform:translate3d(0,-6px,0)}
+    100%{-webkit-transform:translate3d(4px,6px,0)}}
+  @keyframes fltA{
+    0%{transform:translate3d(0,-6px,0)}
+    100%{transform:translate3d(4px,6px,0)}}
+  @-webkit-keyframes fltB{
+    0%{-webkit-transform:translate3d(0,-9px,0)}
+    100%{-webkit-transform:translate3d(2px,9px,0)}}
+  @keyframes fltB{
+    0%{transform:translate3d(0,-9px,0)}
+    100%{transform:translate3d(2px,9px,0)}}
+  .bigtime,.daterow{position:relative;z-index:1}
+  .bigtime{font-size:166px;line-height:1}
+  .daterow{margin-top:14px;white-space:nowrap}
+  .daterow .day{font-size:44px}
+  .daterow .wk{font-size:25px;margin-left:12px}
+  .daterow .sep{width:6px;height:6px;margin:0 16px}
+  .daterow .ym,.daterow .lun{font-size:25px}
+
+  /* ③ 节日 */
+  .festmod{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    width:1200px;padding:8px 26px;border-radius:22px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.09);
+  }
+  .fm-cur{display:flex;align-items:center}
+  /* 当前节日：准确日期并入"剩余天数"模块，紧贴节日名下方 */
+  .fm-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .fm-date{text-decoration:none;white-space:nowrap;
+    font-size:13px;color:rgba(242,246,251,0.60);letter-spacing:.05em;
+    margin-top:4px;margin-left:14px}
+  .ficon{width:46px;height:46px;border-radius:13px}
+  .ficon.sm{width:40px;height:40px;border-radius:11px}
+  .ctitle{font-size:36px;margin-left:14px}
+  .bignum{margin-left:20px;line-height:.8}
+  .bignum b{font-size:78px}
+  .bignum span{font-size:22px;margin-left:7px}
+  .fm-sep{width:1px;height:48px;margin:0 28px;flex:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0))}
+  .nextcard{display:flex;align-items:center;width:auto;padding:0;text-align:left;
+    background:none;border:0;border-radius:0}
+  .nextcard > * + *{margin-left:16px}
+  .nextcard{align-items:center}
+  .nc-txt strong{font-size:30px;font-weight:700}
+  .nc-txt s{font-size:17px;margin-top:5px}
+  .nc-days b{font-size:48px}
+  .nc-days span{font-size:20px}
+
+  .fm-date{font-size:17px;margin-top:6px}
+  .fire-btn{font-size:19px;padding:5px 16px;margin-left:14px}
+
+  /* ④ 诗句 */
+  .poem{margin-top:11px}
+  .poem-t{font-size:40px;line-height:1.16}
+  .poem-s{font-size:19px;margin-left:16px}
+
+  /* 底部：年度进度 + 版本 */
+  .bot{flex:none;display:flex;flex-direction:column;align-items:center;width:100%}
+  .yearbar{width:900px;margin-top:11px}
+  .yb-k{font-size:18px}
+  .yb-bar{margin:0 16px;height:5px}
+  .yb-p{font-size:19px}
+  .ver{font-size:15px;letter-spacing:.2em;line-height:1.4}
+  .scrim{height:24%}
 
   /* ============ 手机竖屏：纵向排版，一屏放得下 ============ */
 
@@ -283,69 +422,73 @@
     .frame{
       left:0;top:0;width:100%;height:100%;margin:0;
       -webkit-transform:none;transform:none;
-      padding:1.8vh 5vw;
+      padding:1.6vh 4.5vw;
     }
     .topbar{height:auto;flex-direction:column;align-items:stretch}
-    .topbar > * + *{margin-top:1vh;margin-left:0}
     .tb-left{justify-content:space-between}
-    .tb-note{display:inline;font-size:2.6vw;letter-spacing:.14em}
-    .badge{font-size:2.8vw;padding:.75vh 3vw}
+    .tb-note{display:inline;font-size:2.7vw;letter-spacing:.14em}
+    .badge{font-size:2.9vw;padding:.7vh 3vw}
     .badge i{width:1.5vw;height:1.5vw}
+    .tb-left > * + *{margin-left:3vw}
 
-    .wx{width:100%;flex-wrap:nowrap;justify-content:center;padding:.8vh 2vw;border-radius:99px}
-    .wx > * + *{margin-left:1.2vw}
-    .wicon{width:5vw;height:5vw;flex:none}
-    .wx-tag{font-size:3.4vw}
+    /* 天气模块 */
+    .wxmod{width:100%;margin-top:1.2vh;padding:1.6vh 3.4vw;border-radius:4vw}
+    .wx-main > * + *{margin-left:2.4vw}
+    .wicon{width:8.4vw;height:8.4vw}
     .wx-city{display:none}
-    .wx-temp{font-size:4vw}
-    .wx-hl{font-size:2.6vw}
-    .wx-sep{display:none}
-    .wx-i{font-size:2.4vw;letter-spacing:0}
-    .wx-i b{font-size:2.6vw;margin-left:.2em}
+    .wx-desc{font-size:5.6vw}
+    .wx-therm b{font-size:11vw}
+    .wx-therm i{font-size:4vw;margin-left:.6vw}
+    .wx-therm s{font-size:3.2vw;margin-left:2.4vw}
+    .wx-line{margin-top:1vh;flex-wrap:wrap;line-height:1.7}
+    .wmi{font-size:2.9vw}
+    .wmi b{font-size:3.1vw}
+    .wsep{margin:0 2.2vw}
 
-    .split{flex:1;justify-content:center;width:100%}
-    .split > * + *{margin-top:2vh}
-    .time-block{width:100%;padding:1.5vh 0 1.3vh}
-    .bigtime{font-size:8.2vh}
-    .daterow{margin-top:.9vh;flex-wrap:wrap}
-    .daterow .day{font-size:4.6vh}
-    .daterow .wk{font-size:3.1vw;margin-left:1.6vw}
+    /* 时间 */
+    .mid{flex:1;width:100%;padding:0}
+    .time-block{width:100%;padding:1.2vh 0}
+    .bigtime{font-size:14.5vw}
+    .daterow{margin-top:1vh;flex-wrap:wrap}
+    .dr-main{flex-wrap:wrap}
+    .btnrow{margin-top:1vh}
+    .daterow .day{font-size:6vw}
+    .daterow .wk{font-size:3.4vw;margin-left:1.6vw}
     .daterow .sep{margin:0 2vw;width:.8vw;height:.8vw}
-    .daterow .ym,.daterow .lun{font-size:3vw}
+    .daterow .ym,.daterow .lun{font-size:3.3vw}
 
-    .fest-line{width:100%;justify-content:center}
-    .ficon{width:8vw;height:8vw;border-radius:2.2vw}
-    .ficon.sm{width:6.4vw;height:6.4vw;border-radius:1.8vw}
-    .ctitle{font-size:6vw;margin-left:2.4vw}
-    .bignum{margin-left:3vw}
-    .bignum b{font-size:11vh}
-    .bignum span{font-size:3.4vw;margin-left:1.4vw}
-
-    .csub{margin-top:1vh;flex-wrap:wrap}
-    .csub-t{font-size:3vw}
-    .fire-btn{font-size:2.6vw;padding:.7vh 2.6vw;margin-left:2.4vw}
-
-    .nextcard{width:100%;padding:1.3vh 3vw;border-radius:2.6vw;border-left-width:.8vw}
+    /* 节日 */
+    .bot{width:100%}
+    .festmod{width:100%;flex-direction:column;padding:1.2vh 3vw;border-radius:3.4vw}
+    .fm-cur{justify-content:center}
+    .ficon{width:7.4vw;height:7.4vw;border-radius:2vw}
+    .ficon.sm{width:5.6vw;height:5.6vw;border-radius:1.6vw}
+    .ctitle{font-size:5.4vw;margin-left:2.2vw}
+    .bignum{margin-left:2.6vw}
+    .bignum b{font-size:8.6vh}
+    .bignum span{font-size:3.2vw;margin-left:1.2vw}
+    .fm-sep{display:none}
+    .nextcard{width:100%;margin-top:1vh;justify-content:center}
+    .nc-txt{margin-right:0;align-items:center;text-align:center}
     .nextcard > * + *{margin-left:2.4vw}
-    .nc-txt strong{font-size:3.4vw}
-    .nc-txt s{font-size:2.5vw;margin-top:.2vh}
-    .nc-days{font-size:2.5vw}
-    .nc-days b{font-size:4.6vw;margin-right:.4vw}
+    .nc-txt strong{font-size:3.6vw}
+    .nc-days b{font-size:4.6vw}
+    .nc-days span{font-size:2.4vw}
+    .nc-txt s{font-size:2.2vw;margin-top:.2vh}
 
-    .bottom{flex:none;width:100%;padding-bottom:0;margin-top:auto}
-    .bottom > * + *{margin-top:1.1vh}
-    .bottom > .ver{margin-top:1.2vh}
-    .poem-t{font-size:4vw;line-height:1.32}
-    .poem-s{font-size:2.6vw;margin-top:.4vh}
-    .metalist{margin-top:1.2vh}
-    .metalist .mi{font-size:2.6vw}
-    .metalist .mi b{font-size:2.9vw;margin-right:.3em}
-    .metalist .msep{margin:0 1.8vw;width:.6vw;height:.6vw}
+    .fm-date{font-size:2.7vw;margin-top:.4vh}
+    .fire-btn{font-size:2.7vw;padding:.7vh 2.6vw;margin-left:2.4vw}
+
+    /* 诗句 */
+    .poem{flex-direction:column;align-items:center;margin-top:1.2vh}
+    .poem-t{font-size:4.6vw;line-height:1.28}
+    .poem-s{font-size:2.8vw;margin-top:.4vh;margin-left:0}
+
     .yearbar{width:100%;margin-top:1vh}
-    .yb-k{font-size:2.4vw}
+    .yb-k{font-size:2.6vw}
     .yb-bar{margin:0 2vw;height:.35vh}
-    .yb-p{font-size:2.8vw}
-    .ver{font-size:2.4vw;letter-spacing:.16em}
+    .yb-p{font-size:2.9vw}
+    .ver{font-size:2.3vw;letter-spacing:.16em;line-height:1.6}
     .scrim{height:20%}
   }
 </style>
@@ -382,79 +525,80 @@
   </div>
 
     <div class="frame">
-      <!-- ===== 顶栏 ===== -->
+      <div class="blank" id="blank"></div>
+      <!-- ===== 顶栏：授时状态 ===== -->
       <header class="topbar">
         <div class="tb-left">
           <span class="badge" id="badge"><i></i><span id="badgeText">授时中</span></span>
           <span class="tb-note">北京时间 · BEIJING</span>
         </div>
-
-        <div class="wx">
-          <span class="wicon" id="wIcon"></span>
-          <span class="wx-tag" id="wDesc">获取中</span>
-          <span class="wx-city">成都</span>
-          <span class="wx-temp" id="wTempBox"><span id="wTemp">--</span>°C</span>
-          <span class="wx-hl" id="wRange"></span>
-          <span class="wx-sep"></span>
-          <span class="wx-i">湿度 <b id="wHum">--</b></span>
-          <span class="wx-i">降雨 <b id="wRain">--</b></span>
-          <span class="wx-i">体感 <b id="wFeel" class="warm">--</b></span>
-        </div>
       </header>
 
-      <!-- ===== 主体 ===== -->
-      <main class="split">
-        <!-- 时间：一片夜色雾带，不做硬边卡片 -->
+      <!-- ===== ① 天气：独立模块 ===== -->
+      <section class="wxmod">
+        <div class="wx-main">
+          <span class="wicon" id="wIcon"></span>
+          <span class="wx-city">成都</span>
+          <b class="wx-desc" id="wDesc">获取中</b>
+          <span class="wx-therm"><b id="wTemp">--</b><i>°C</i><s id="wRange"></s></span>
+        </div>
+        <div class="wx-line">
+          <span class="wmi">湿度 <b id="wHum">--</b></span><i class="wsep"></i>
+          <span class="wmi">降雨 <b id="wRain">--</b></span><i class="wsep"></i>
+          <span class="wmi">体感 <b id="wFeel">--</b></span><i class="wsep"></i>
+          <span class="wmi"><em id="mTerm">节气</em> <b id="mTermD">--</b> 天后</span><i class="wsep"></i>
+          <span class="wmi">日出 <b id="mRise">--:--</b></span><i class="wsep"></i>
+          <span class="wmi">日落 <b id="mSet">--:--</b></span><i class="wsep"></i>
+          <span class="wmi">第 <b id="mWeek">--</b> 周</span>
+        </div>
+      </section>
+
+      <!-- ===== ② 时间 + 日期：居于屏幕正中 ===== -->
+      <main class="mid">
         <section class="time-block">
+          <div class="tbdeco" id="tbdeco"></div>
           <div class="bigtime" id="clock">--:--:--</div>
           <div class="daterow">
-            <span class="day" id="dayNum">25</span>
-            <span class="wk" id="weekText">星期五</span>
-            <i class="sep"></i>
-            <span class="ym" id="ymText">2026年12月</span>
-            <i class="sep"></i>
-            <span class="lun" id="lunarText">农历冬月十七</span>
+            <span class="dr-main">
+              <span class="day" id="dayNum">25</span>
+              <span class="wk" id="weekText">星期五</span>
+              <i class="sep"></i>
+              <span class="ym" id="ymText">2026年12月</span>
+              <i class="sep"></i>
+              <span class="lun" id="lunarText">农历冬月十七</span>
+            </span>
           </div>
-        </section>
-
-        <!-- 节日：标题与天数并排 -->
-        <section class="count-block">
-          <div class="fest-line">
-            <span class="ficon" id="festIcon"></span>
-            <h1 class="ctitle">距离 <em id="festName">元旦</em></h1>
-            <span class="bignum"><b id="cdD">06</b><span>天</span></span>
-          </div>
-          <p class="csub">
-            <span class="csub-t" id="festSub">2027年1月1日 星期五 · 新年的第一天</span>
-            <button class="fire-btn" id="fireBtn" type="button">✦ 燃放烟花</button>
-          </p>
         </section>
       </main>
 
-      <!-- ===== 底部 ===== -->
-      <footer class="bottom">
-        <div class="nextcard" id="nextCard">
-          <span class="ficon sm" id="nextIcon"></span>
-          <span class="nc-txt">
-            <strong id="nextName">春节</strong>
-            <s id="nextDate">2027.02.06 · 农历正月初一</s>
-          </span>
-          <span class="nc-days"><b id="nextDays">43</b>天</span>
-        </div>
+      <div class="btnrow"><button class="fire-btn" id="fireBtn" type="button">✦ 燃放烟花</button></div>
 
+      <!-- ===== 节日模块：当前倒计时 + 下一个节日 ===== -->
+        <section class="festmod">
+          <div class="fm-cur">
+            <span class="ficon" id="festIcon"></span>
+            <span class="fm-txt">
+              <span class="ctitle">距离 <em id="festName">元旦</em></span>
+              <s class="fm-date" id="festSub">2027年1月1日 星期五 · 新年的第一天</s>
+            </span>
+            <span class="bignum"><b id="cdD">04</b><span>天</span></span>
+          </div>
+          <i class="fm-sep"></i>
+          <div class="nextcard" id="nextCard">
+            <span class="ficon sm" id="nextIcon"></span>
+            <span class="nc-txt">
+              <strong id="nextName">春节</strong>
+              <s id="nextDate">2027.02.06 · 农历正月初一</s>
+            </span>
+            <span class="nc-days"><b id="nextDays">43</b><span>天</span></span>
+          </div>
+        </section>
+
+
+        <!-- ===== ④ 诗句 ===== -->
         <div class="poem">
           <span class="poem-t" id="poemText">「爆竹声中一岁除，春风送暖入屠苏。」</span>
           <span class="poem-s" id="poemSrc">—— 宋 · 王安石《元日》</span>
-        </div>
-
-        <div class="metalist">
-          <span class="mi"><em id="mTerm">小寒</em><b id="mTermD">11</b><u>天后</u></span>
-          <i class="msep"></i>
-          <span class="mi"><em>日出</em><b id="mRise">--:--</b></span>
-          <i class="msep"></i>
-          <span class="mi"><em>日落</em><b id="mSet">--:--</b></span>
-          <i class="msep"></i>
-          <span class="mi"><em>第</em><b id="mWeek">52</b><em>周</em></span>
         </div>
 
         <div class="yearbar">
@@ -463,8 +607,7 @@
           <span class="yb-p" id="stPct">98.4%</span>
         </div>
 
-        <div class="ver">v26.12.25.002</div>
-      </footer>
+      <div class="ver" id="ver"></div>
     </div>
   </div>
 
@@ -752,8 +895,221 @@
     if (skyCur) skyCur.classList.remove("on");
     skyCur = nxt;
   }
+  /* ============ 昼夜明暗：随日出日落平滑变化 ============ */
+  var sunRiseMin = 7 * 60, sunSetMin = 18 * 60;
+  var veilD = $("veilD"), veilN = $("veilN");
+  function hhmm2min(str){
+    var m = /(\d{1,2}):(\d{2})/.exec(str || "");
+    return m ? (Number(m[1]) * 60 + Number(m[2])) : null;
+  }
+  function smooth(x){ if (x < 0) x = 0; if (x > 1) x = 1; return x * x * (3 - 2 * x); }
+  function dayLevel(d){
+    var mins = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    var a0 = sunRiseMin - 50, a1 = sunRiseMin + 55;   // 黎明：日出前 50 分 → 日出后 55 分
+    var b0 = sunSetMin - 55, b1 = sunSetMin + 50;     // 黄昏：日落前 55 分 → 日落后 50 分
+    if (mins <= a0) return 0;
+    if (mins < a1) return smooth((mins - a0) / (a1 - a0));
+    if (mins <= b0) return 1;
+    if (mins < b1) return 1 - smooth((mins - b0) / (b1 - b0));
+    return 0;
+  }
+  function hexLift(hex, dl, ds){
+    var r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, hh = 0, sat = 0, dlt = mx-mn;
+    if (dlt > 0){
+      sat = l > .5 ? dlt/(2-mx-mn) : dlt/(mx+mn);
+      if (mx === r) hh = ((g-b)/dlt + (g < b ? 6 : 0))/6;
+      else if (mx === g) hh = ((b-r)/dlt + 2)/6;
+      else hh = ((r-g)/dlt + 4)/6;
+    }
+    l = Math.max(0, Math.min(.95, l + dl));
+    sat = Math.max(0, Math.min(1, sat * ds));
+    function hue2rgb(p2,q2,t){
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return p2 + (q2-p2)*6*t;
+      if (t < 1/2) return q2;
+      if (t < 2/3) return p2 + (q2-p2)*(2/3-t)*6;
+      return p2;
+    }
+    var q = l < .5 ? l*(1+sat) : l+sat-l*sat, p2 = 2*l-q;
+    r = hue2rgb(p2,q,hh+1/3); g = hue2rgb(p2,q,hh); b = hue2rgb(p2,q,hh-1/3);
+    function to(v){ var n = Math.round(Math.max(0,Math.min(1,v))*255).toString(16); return n.length < 2 ? "0"+n : n; }
+    return "#" + to(r) + to(g) + to(b);
+  }
+  function adjustSky(t, lv){
+    var dl = 0.075 * lv - 0.135 * (1 - lv);   // 正午 +0.075，深夜 -0.135
+    var ds = 1 + 0.05 * lv - 0.05 * (1 - lv);
+    function hexfix(hx){ return hexLift(hx, dl, ds); }
+    function aFix(rgba){
+      var m2 = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba);
+      if (!m2) return rgba;
+      var a = Math.min(.62, Number(m2[4]) * (0.62 + 0.42 * lv));
+      return "rgba(" + m2[1] + "," + m2[2] + "," + m2[3] + "," + a.toFixed(3) + ")";
+    }
+    return [hexfix(t[0]), hexfix(t[1]), hexfix(t[2]), aFix(t[3]), aFix(t[4])];
+  }
+  function applyDaylight(d){
+    var lv = dayLevel(d || new Date());
+    if (starCv) starCv.style.opacity = (1 - 0.9 * lv).toFixed(3);
+    if (decoEl) decoEl.style.opacity = (1 - 0.5 * lv).toFixed(3);
+    if (!curMeta) return;
+    var arr = adjustSky(curMeta.sky, lv);
+    var css = skyCSS(arr);
+    if (skyEl1) skyEl1.style.background = css;
+    if (skyEl2) skyEl2.style.background = css;
+    document.documentElement.style.setProperty("--page-bg", arr[1]);
+  }
+  try { applyDaylight(); } catch(e){}
+  setInterval(function(){ applyDaylight(); }, 60000);
+
   var decoEl = $("deco");
   var decoRoot = decoEl || stage;
+  /* ================= 节日元素：空白区域 + 时间块底衬（每小时轮换一次） ================= */
+  var tbDecoEl = $("tbdeco"), blankEl = $("blank");
+
+  /* 每个节日 6 种图形：3 种沿用页面原有装饰，另 3 种在此补充，保证多样性 */
+  var GLY_EXTRA = {
+    yuandan : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 20h32l-6 21a10 10 0 0 1-20 0z"/><path d="M50 41v32M38 73h24"/><circle cx="43" cy="13" r="2"/><circle cx="57" cy="9" r="2"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 16c11 0 19 9 19 20 0 12-9 21-19 21s-19-9-19-21c0-11 8-20 19-20z"/><path d="M50 57l-5 7h10z"/><path d="M50 64c5 8-4 12 0 20"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="52" r="23"/><path d="M50 37v15l10 7"/><path d="M32 32l-7-8M68 32l7-8"/><path d="M50 18v-7"/></svg>'
+    ],
+    chunjie : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="42" width="15" height="24" rx="5"/><rect x="53" y="42" width="15" height="24" rx="5"/><path d="M39 42V30c0-6 7-6 7-12"/><path d="M60 42V32"/><path d="M39 66v8M60 66v8"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="24" width="44" height="54" rx="8"/><path d="M28 40h44"/><circle cx="50" cy="53" r="8"/><path d="M50 47v12M44 53h12"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 78c10-11 18-16 27-16"/><circle cx="51" cy="53" r="7"/><circle cx="66" cy="45" r="7"/><circle cx="67" cy="61" r="7"/><circle cx="53" cy="37" r="7"/><circle cx="40" cy="53" r="7"/></svg>'
+    ],
+    qingming : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50c6-16 18-25 32-25s26 9 32 25z"/><path d="M50 25v42c0 7 7 9 11 4"/><path d="M34 50v-9M50 50V25M66 50v-9"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 26c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18z"/><path d="M62 50c5 7 7 11 7 15a7 7 0 0 1-14 0c0-4 2-8 7-15z"/><path d="M28 68c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 16l16 20-16 20-16-20z"/><path d="M50 16v40M34 36h32"/><path d="M50 56c-4 8 3 10 0 16s3 7 0 11"/></svg>'
+    ],
+    laodong : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="5"/><path d="M50 34V22M50 66v12M34 50H22M66 50h12M39 39l-9-9M61 61l9 9M61 39l9-9M39 61l-9 9"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M70 28a11 11 0 0 0-15 14L26 71l11 11 29-29a11 11 0 0 0 14-15l-8 8-8-8z"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 63c0-14 11-25 26-25s26 11 26 25"/><path d="M18 63h64"/><path d="M42 38v-6h16v6"/></svg>'
+    ],
+    duanwu : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22l28 50H22z"/><path d="M50 22v50"/><path d="M38 46c9 5 15 5 24 0"/><path d="M56 16l7-7"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 58c12 9 46 11 62 0"/><path d="M78 58c-3-9 4-13 10-9"/><path d="M34 54l-4-13M50 54l-2-14M66 54v-14"/><path d="M28 80c8-5 14-5 22 0s14 5 22 0"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 38h28l-4 24a10 10 0 0 1-20 0z"/><path d="M36 38l-5-9M64 38l5-9"/><path d="M50 62v14M44 76h12"/></svg>'
+    ],
+    zhongqiu : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M46 44c-7 0-11 5-11 11 0 9 7 15 16 15s16-6 16-15c0-6-4-11-11-11z"/><path d="M42 44c-3-8-2-15 2-17 3 6 4 11 3 17"/><path d="M57 44c3-8 2-15-2-17-3 6-4 11-3 17"/><circle cx="46" cy="55" r="1.6" fill="currentColor" stroke="none"/><path d="M62 68c4 2 8 1 10-3"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="14"/><path d="M44 44l6-6 6 6-6 6z"/><path d="M50 74v8"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M46 46c4-7 13-7 15 0 7-4 13 2 9 9 4 7-3 13-10 9-3 7-11 7-14 0-7 4-13-2-9-9-4-7 2-13 9-9z"/><path d="M26 76c10-6 18-8 26-8"/></svg>'
+    ],
+    guoqing : [
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 72h60"/><path d="M28 72V54h44v18"/><path d="M34 54v-9h32v9"/><path d="M24 45c9-7 18-10 26-10s17 3 26 10"/><path d="M50 35v-7"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M44 62h12M50 62V34"/><path d="M37 34h26"/><path d="M35 42h30M37 50h26"/><path d="M42 62v16M58 62v16"/></svg>',
+      '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 78V20"/><path d="M32 24c14-7 27 7 40 0v23c-13 7-26-7-40 0z"/></svg>'
+    ]
+  };
+
+  var GLY = {};
+  (function(){
+    if (!decoEl) return;
+    var ds = decoEl.querySelectorAll(".d");
+    for (var i = 0; i < ds.length; i++){
+      var k = ds[i].getAttribute("data-fest"), sv = ds[i].querySelector("svg");
+      if (!k || !sv) continue;
+      if (!GLY[k]) GLY[k] = [];
+      GLY[k].push(sv.outerHTML);
+    }
+    for (var g in GLY_EXTRA){
+      if (!GLY[g]) GLY[g] = [];
+      GLY[g] = GLY[g].concat(GLY_EXTRA[g]);
+    }
+  })();
+
+  /* 线性同余随机（按小时播种，同一小时内完全稳定） */
+  function rndFrom(seed){
+    var a = Math.abs(seed) % 2147483647;
+    if (!a) a = 12345;
+    return function(){
+      a = (a * 16807) % 2147483647;
+      return a / 2147483647;
+    };
+  }
+
+  /* 空白带：左右天气侧 / 左右时钟侧 / 左右节日侧 / 左右诗句侧 / 左右下角（单位 %） */
+  var BLANK_ZONES = [
+    [4, 10, 10.5, 21],   [89.5, 10, 96, 21],    /* 天气卡两侧 */
+    [3.5, 38, 10, 62],   [90, 38, 96.5, 62],    /* 时钟两侧 */
+    [4, 67, 10.5, 79],   [89.5, 67, 96, 79],    /* 节日卡两侧 */
+    [4.5, 84, 11, 92],   [89, 84, 95.5, 92]     /* 诗句行两侧 */
+  ];
+
+  function glyphNode(svg, size, rot, dur, delay){
+    var w = document.createElement("span");
+    w.className = "g";
+    w.style.width = size + "px";
+    w.style.height = size + "px";
+    w.innerHTML = '<span class="fl"><span class="rt">' + svg + '</span></span>';
+    var fl = w.firstChild, rt = fl.firstChild;
+    fl.style.webkitAnimationDuration = dur.toFixed(1) + "s";
+    fl.style.animationDuration = dur.toFixed(1) + "s";
+    fl.style.webkitAnimationDelay = delay.toFixed(1) + "s";
+    fl.style.animationDelay = delay.toFixed(1) + "s";
+    rt.style.webkitTransform = "rotate(" + rot.toFixed(1) + "deg)";
+    rt.style.transform = "rotate(" + rot.toFixed(1) + "deg)";
+    return w;
+  }
+
+  function placeDecor(key, hourKey){
+    var lib = GLY[key] || GLY.yuandan;
+    if (!lib || !lib.length) return;
+    var R = rndFrom(2166136 + hourKey * 7919 + key.length * 131);
+    var idx = [], i, j, t;
+    for (i = 0; i < lib.length; i++) idx.push(i);
+    for (i = idx.length - 1; i > 0; i--){ j = Math.floor(R() * (i + 1)); t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    var ptr = 0;
+    function take(){ var v = idx[ptr % idx.length]; ptr++; return v; }
+
+    /* ① 时间块：左右各一枚，尺寸与时钟字号同步（大小每小时也不同） */
+    if (tbDecoEl){
+      var clockPx = 166;
+      try { clockPx = parseFloat(getComputedStyle(elClock).fontSize) || 166; } catch(e){ clockPx = 166; }
+      var s1 = Math.round(clockPx * (0.90 + R() * 0.34));
+      var s2 = Math.round(clockPx * (0.80 + R() * 0.34));
+      var gA = glyphNode(lib[take()], s1, -8 + R() * 16, 9 + R() * 3, -R() * 8);
+      var gB = glyphNode(lib[take()], s2, -8 + R() * 16, 9 + R() * 3, -R() * 8);
+      gA.style.left = "-3%";  gA.style.top = "50%"; gA.style.marginTop = (-s1 / 2) + "px";
+      gB.style.right = "-3%"; gB.style.top = "50%"; gB.style.marginTop = (-s2 / 2) + "px";
+      gA.style.opacity = (0.18 + R() * 0.05).toFixed(2);
+      gB.style.opacity = (0.17 + R() * 0.05).toFixed(2);
+      tbDecoEl.innerHTML = "";
+      tbDecoEl.appendChild(gA);
+      tbDecoEl.appendChild(gB);
+    }
+
+    /* ② 空白区域：3–5 枚，分布在不同空白带，图形与时间块不重复 */
+    if (blankEl){
+      var room = Math.max(2, lib.length - 2);
+      var n = Math.min(3 + Math.floor(R() * 3), room);
+      var zs = [];
+      for (i = 0; i < BLANK_ZONES.length; i++) zs.push(i);
+      for (i = zs.length - 1; i > 0; i--){ j = Math.floor(R() * (i + 1)); t = zs[i]; zs[i] = zs[j]; zs[j] = t; }
+      blankEl.innerHTML = "";
+      for (i = 0; i < n; i++){
+        var Z = BLANK_ZONES[zs[i % zs.length]];
+        var size = Math.round(58 + R() * 54);
+        var g = glyphNode(lib[take()], size, -12 + R() * 24, 7 + R() * 4, -R() * 9);
+        /* 落在空白带内，同时保证整枚图形不越出画面被裁掉 */
+        var hw = size / 2 / 14.4, hh = size / 2 / 8.1;
+        var cx = Math.min(Math.max(Z[0] + R() * (Z[2] - Z[0]), hw + 0.6), 99.4 - hw);
+        var cy = Math.min(Math.max(Z[1] + R() * (Z[3] - Z[1]), hh + 0.6), 99.4 - hh);
+        g.style.left = cx.toFixed(2) + "%";
+        g.style.top = cy.toFixed(2) + "%";
+        g.style.marginLeft = (-size / 2) + "px";
+        g.style.marginTop = (-size / 2) + "px";
+        g.style.opacity = (0.12 + R() * 0.10).toFixed(2);
+        blankEl.appendChild(g);
+      }
+    }
+  }
+
+  var curDecoKey = null, lastDecoHour = -1;
   function setDeco(key){
     if (!decoEl) return;
     var list = decoEl.querySelectorAll(".d");
@@ -761,9 +1117,22 @@
       if (list[i].getAttribute("data-fest") === key) list[i].className = "d d" + (i % 3 + 1) + " on";
       else list[i].className = "d d" + (i % 3 + 1);
     }
+    if (key && key !== curDecoKey){ curDecoKey = key; lastDecoHour = -1; }
   }
+
+  /* 每跨一个小时整点，重新排布全部节日元素 */
+  function refreshDecor(p){
+    var key = curDecoKey || curFestKey;
+    if (!key) return;
+    var hk = p.y * 1000000 + p.m * 10000 + p.d * 100 + p.hh;
+    if (hk === lastDecoHour) return;
+    lastDecoHour = hk;
+    placeDecor(key, hk);
+  }
+  var curMeta = null;
   function applyTheme(m){
     if (!m) return;
+    curMeta = m;
     stage.style.setProperty("--accent", m.color);
     stage.style.setProperty("--accent2", m.color2 || m.color);
     decoRoot.style.setProperty("--deco", m.deco || m.color2 || m.color);
@@ -774,6 +1143,7 @@
     if (m.fx) fxPalette = m.fx;
     paintSky(m.sky);
     if (stars.length) buildStars();
+    try { applyDaylight(); } catch(e){}
   }
 
   /* ================= 每日诗句 ================= */
@@ -896,50 +1266,336 @@
   /* ================= 烟花 ================= */
   var rockets = [], sparks = [], flashes = [];
   var fxPalette = ["#FFD84D","#FF9A3C","#FF5C6E","#FF7FB0","#5FE6FF","#B58BFF","#FFF0B8","#FFFFFF"];
+  /* 通用花色调色板：与节日色混合，保证每次绽放颜色不重复 */
+  var fxBase = ["#FFFFFF","#FFF3C4","#FFD166","#FF8A65","#FF6B9D","#7BE0FF","#8CE99A","#B79BFF","#FFE066","#5FD3F3"];
+  /* 每个节日的招牌绽放形状 */
+  var FEST_SHAPE = {
+    yuandan:"star", chunjie:"flower", qingming:"willow",
+    laodong:"palm", duanwu:"ring", zhongqiu:"sphere", guoqing:"star"
+  };
+  var SHAPE_POOL = ["ring","sphere","star","heart","flower","willow","palm"];
+  function pick(a){ return a[(Math.random() * a.length) | 0]; }
+  function fxColors(){
+    var m = FEST_META[curFestKey];
+    var base = (m && m.fx) ? m.fx.slice(0) : [];
+    return base.concat(fxBase);
+  }
+  var TAU = 6.28318;
+  /* ---------- 轮廓形状库：动物 / 植物 / 物品 / 几何，坐标归一化到 ±1（y 向下） ---------- */
+  var SHAPE_PATHS = {
+    butterfly: [
+      [[0,0.15],[-0.18,-0.25],[-0.50,-0.55],[-0.78,-0.42],[-0.92,-0.05],[-0.70,0.25],[-0.35,0.28],[-0.15,0.05],[0,0.15]],
+      [[0,0.15],[0.18,-0.25],[0.50,-0.55],[0.78,-0.42],[0.92,-0.05],[0.70,0.25],[0.35,0.28],[0.15,0.05],[0,0.15]],
+      [[0,-0.52],[0,0.62]],
+      [[0,-0.50],[-0.13,-0.88]], [[0,-0.50],[0.13,-0.88]]
+    ],
+    fish: [
+      [[-0.90,0],[-0.50,-0.34],[-0.05,-0.40],[0.42,-0.24],[0.62,0],[0.42,0.24],[-0.05,0.40],[-0.50,0.34],[-0.90,0]],
+      [[-0.90,0],[-1,-0.42],[-0.62,0],[-1,0.42],[-0.90,0]],
+      [[0.18,-0.16],[0.24,0]], [[0.18,0.16],[0.24,0]]
+    ],
+    rabbit: [
+      [[0.18,-0.42],[0.52,-0.22],[0.66,0.18],[0.52,0.60],[0.18,0.80],[-0.22,0.80],[-0.55,0.55],[-0.66,0.12],[-0.52,-0.28],[-0.22,-0.46],[0.18,-0.42]],
+      [[0.02,-0.44],[0.10,-1.02],[0.28,-0.46]],
+      [[-0.16,-0.46],[-0.24,-1.02],[-0.32,-0.44]]
+    ],
+    leaf: [
+      [[0,-1],[0.42,-0.50],[0.50,0.05],[0.24,0.55],[0,1],[-0.24,0.55],[-0.50,0.05],[-0.42,-0.50],[0,-1]],
+      [[0,-0.85],[0.25,-0.30],[0,0.85]]
+    ],
+    tree: [
+      [[0,-1],[0.32,-0.52],[0.13,-0.52],[0.42,-0.05],[0.18,-0.05],[0.55,0.45],[0.06,0.45],[0.06,0.60],[-0.06,0.60],[-0.06,0.45],[-0.55,0.45],[-0.18,-0.05],[-0.42,-0.05],[-0.13,-0.52],[-0.32,-0.52],[0,-1]],
+      [[-0.08,0.60],[0.08,0.60],[0.08,0.95],[-0.08,0.95],[-0.08,0.60]]
+    ],
+    umbrella: [
+      [[-0.85,0.05],[-0.62,-0.30],[-0.32,-0.55],[0,-0.68],[0.32,-0.55],[0.62,-0.30],[0.85,0.05],[0.60,-0.02],[0.35,0.06],[0.12,-0.02],[-0.12,-0.02],[-0.35,0.06],[-0.60,-0.02],[-0.85,0.05]],
+      [[0,0.05],[0,0.58],[0.14,0.80],[0.34,0.62]]
+    ],
+    moon: (function(){
+      var outer = [], inner = [], a;
+      for (a = -1.5708; a <= 1.5708 + 0.01; a += 0.22) outer.push([Math.cos(a), Math.sin(a) * 1.0]);
+      for (a = 1.5708; a >= -1.5708 - 0.01; a -= 0.22) inner.push([0.48 * Math.cos(a), 0.94 * Math.sin(a)]);
+      return [outer, inner];
+    })(),
+    triangle: [[[0,-1],[0.95,0.78],[-0.95,0.78],[0,-1]]]
+  };
+
+  /* 星形、心形、齿轮用生成式轮廓，保证粒子沿边线走而不是聚在几个顶点上 */
+  (function(){
+    var i, a, pts, r;
+    pts = [];
+    for (i = 0; i < 10; i++){ a = -1.5708 + i * (TAU / 10); r = (i % 2 === 0) ? 1 : 0.44; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    pts.push([pts[0][0], pts[0][1]]); SHAPE_PATHS.star5 = [pts];
+
+    pts = [];
+    for (i = 0; i < 16; i++){ a = -1.5708 + i * (TAU / 16); r = (i % 2 === 0) ? 1 : 0.50; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    pts.push([pts[0][0], pts[0][1]]); SHAPE_PATHS.star8 = [pts];
+
+    pts = [];
+    for (i = 0; i < 36; i++){ a = -1.5708 + i * (TAU / 36); r = (i % 2 === 0) ? 1 : 0.78; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    pts.push([pts[0][0], pts[0][1]]); SHAPE_PATHS.gear = [pts];
+
+    pts = [];
+    for (i = 0; i <= 64; i++){
+      var t = i / 64 * TAU;
+      var hx = 16 * Math.pow(Math.sin(t), 3);
+      var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      pts.push([hx / 17, hy / 17]);
+    }
+    SHAPE_PATHS.heart = [pts];
+  })();
+
+  /* 把轮廓拆成线段表，返回一个按比例取点的采样器（每次爆开只算一次） */
+  function shapeSampler(shape){
+    var cs = SHAPE_PATHS[shape];
+    if (!cs) return null;
+    var segs = [], total = 0, ci, j;
+    for (ci = 0; ci < cs.length; ci++){
+      var pts = cs[ci];
+      for (j = 0; j < pts.length - 1; j++){
+        var dx = pts[j + 1][0] - pts[j][0], dy = pts[j + 1][1] - pts[j][1];
+        var L = Math.sqrt(dx * dx + dy * dy);
+        if (L > 0.0001){ segs.push([pts[j][0], pts[j][1], dx, dy, L]); total += L; }
+      }
+    }
+    if (!segs.length || total <= 0) return null;
+    return function(i, count){
+      var d = ((i + Math.random() * 0.85) / count) * total, acc = 0, k = 0;
+      while (k < segs.length - 1 && acc + segs[k][4] < d){ acc += segs[k][4]; k++; }
+      var sg = segs[k], f = sg[4] > 0 ? (d - acc) / sg[4] : 0;
+      var x = sg[0] + sg[2] * f, y = sg[1] + sg[3] * f;
+      var m = Math.sqrt(x * x + y * y);
+      if (m < 0.10) m = 0.10 + Math.random() * 0.06;
+      return { ux: x / m, uy: y / m, m: m * (0.95 + Math.random() * 0.09) };
+    };
+  }
+
+  /* 节日优先形状（尽量与节日关联）；通用形状兜底；罕见形状偶尔作为突发出现 */
+  var FEST_SHAPES = {
+    yuandan : ["star5","ring","sphere","blossom","heart","spiral"],
+    chunjie : ["blossom","fish","ring","star5","sphere","heart"],
+    qingming: ["leaf","umbrella","willow","sphere","ring","blossom"],
+    laodong : ["gear","star5","sphere","ring","blossom","triangle"],
+    duanwu  : ["fish","sphere","ring","leaf","blossom","heart"],
+    zhongqiu: ["moon","rabbit","blossom","sphere","ring","leaf"],
+    guoqing : ["star5","star8","ring","sphere","spiral","gear"]
+  };
+  var COMMON_SHAPES = ["sphere","ring","star5","heart","blossom","willow","palm","triangle","star8","spiral","gear"];
+  var EXOTIC_SHAPES = ["butterfly","fish","rabbit","leaf","tree","umbrella","moon","heart","blossom","spiral"];
+
+  function chooseShape(){
+    var r = Math.random(), fs = FEST_SHAPES[curFestKey];
+    if (fs && r < 0.58) return pick(fs);          /* 与节日关联 */
+    if (r < 0.82) return pick(COMMON_SHAPES);     /* 通用花型 */
+    return pick(EXOTIC_SHAPES);                   /* 突发性的动物/植物/物品 */
+  }
+
+  function shapeVec(shape, i, count){
+    var t = i / count * TAU, ux, uy, m = 1;
+    if (shape === "star5" || shape === "star8"){
+      var pts = (shape === "star8") ? 16 : 10, kk = i % pts, ang = -1.5708 + kk * (TAU / pts);
+      ux = Math.cos(ang); uy = Math.sin(ang); m = ((kk % 2 === 0) ? 1 : 0.44) * (0.92 + Math.random() * 0.12);
+    } else if (shape === "blossom"){
+      var rr = 0.58 + 0.42 * Math.pow(Math.abs(Math.cos(2.5 * t)), 1.25);
+      ux = Math.cos(t); uy = Math.sin(t); m = rr * (0.92 + Math.random() * 0.12);
+    } else if (shape === "gear"){
+      var tooth = (Math.floor(t / (TAU / 18)) % 2 === 0) ? 1 : 0.76;
+      ux = Math.cos(t); uy = Math.sin(t); m = tooth * (0.95 + Math.random() * 0.08);
+    } else if (shape === "spiral"){
+      var f2 = i / count, rr2 = 0.18 + 0.84 * f2, ag2 = f2 * TAU * 2.4;
+      ux = Math.cos(ag2); uy = Math.sin(ag2); m = rr2 * (0.95 + Math.random() * 0.08);
+    } else if (shape === "ring"){
+      ux = Math.cos(t); uy = Math.sin(t); m = 0.95 + Math.random() * 0.1;
+    } else if (shape === "star"){
+      var k = i % 10, ang = -1.5708 + k * (TAU / 10), rr = (k % 2 === 0) ? 1 : 0.44;
+      ux = Math.cos(ang); uy = Math.sin(ang); m = rr * (0.9 + Math.random() * 0.14);
+    } else if (shape === "heart"){
+      var hx = 16 * Math.pow(Math.sin(t), 3);
+      var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      var L = Math.sqrt(hx * hx + hy * hy) || 1;
+      ux = hx / L; uy = hy / L; m = 0.88 + Math.random() * 0.18;
+    } else if (shape === "flower"){
+      var pet = 6, rr2 = 0.5 + 0.5 * Math.abs(Math.cos(pet * t / 2));
+      ux = Math.cos(t); uy = Math.sin(t); m = rr2 * (0.85 + Math.random() * 0.2);
+    } else if (shape === "willow"){
+      var a1 = -1.5708 + (Math.random() - 0.5) * 3.0;
+      ux = Math.cos(a1); uy = Math.sin(a1); m = 0.4 + Math.random() * 0.8;
+    } else if (shape === "palm"){
+      ux = Math.cos(t); uy = Math.sin(t); m = 0.5 + Math.random() * 0.95;
+    } else {
+      var a2 = Math.random() * TAU, rr3 = Math.sqrt(Math.random());
+      ux = Math.cos(a2); uy = Math.sin(a2); m = rr3;
+    }
+    return { ux: ux, uy: uy, m: m };
+  }
   var nextAuto = 0;
 
-  function launchRocket(tx, ty){
+  function launchRocket(tx, ty, power, forceShape, quiet, megaR){
+    power = power || 1;
     var sx = tx + (Math.random() - 0.5) * W * 0.06;
     var sy = ty + H * (0.16 + Math.random() * 0.10);
+    var pal = fxColors();
+    var shape = forceShape || chooseShape();
     rockets.push({
       x: sx, y: sy, px: sx, py: sy,
       tx: tx, ty: ty,
-      c1: fxPalette[(Math.random() * fxPalette.length) | 0],
-      c2: fxPalette[(Math.random() * fxPalette.length) | 0],
+      c1: pick(pal),
+      c2: pick(pal),
+      shape: shape,
+      power: power,
+      mega: megaR || 0,
+      q: !!quiet,
       k: 0.042 + Math.random() * 0.022,
-      life: 200
+      life: 220
     });
   }
 
-  function explode(x, y, c1, c2){
-    var count = (58 + Math.random() * 30) | 0;
-    var speed = (0.66 + Math.random() * 0.58) * Math.max(0.5, S);
-    var multi = Math.random() < 0.4;
+  function explode(x, y, c1, c2, shape, power, quiet){
+    power = power || 1;
+    var pal = fxColors();
+    var fountain = (shape === "fountain");                 /* 整点：喷泉式大型烟花 */
+    var multi = Math.random() < 0.45 || fountain;
+    var count = fountain ? Math.round(320 * power)
+              : Math.round((54 + Math.random() * 34) * (power > 1.3 ? Math.min(4.5, power) : 1));
+    var speed = fountain
+      ? (4.3 + Math.random() * 1.1) * Math.max(0.6, S) * power
+      : (0.64 + Math.random() * 0.52) * Math.max(0.5, S) * power;
+    var soft = !fountain && (shape === "willow" || shape === "palm");
+    var sampler = fountain ? null : shapeSampler(shape);   /* 轮廓形状：动物/植物/物品/几何 */
+    var bhue = Math.random() * 360;                        /* 每枚一个主色相，粒子在其附近游走 */
+    var fh = Math.random() * 360;                          /* 每枚喷泉一个主色相，粒子在其附近游走 */
+    var fp2 = pick(pal);
     for (var i = 0; i < count; i++){
-      var a = (i / count) * Math.PI * 2 + Math.random() * 0.12;
-      var sp = speed * (0.45 + Math.random() * 0.85);
+      var vx, vy;
+      if (fountain){
+        /* 向上抛射的扇形，重力把它拉回来，形成喷泉弧线 */
+        var fa = -1.5708 + (Math.random() - 0.5) * 1.55;
+        var fm = 0.5 + Math.random() * 0.62;
+        vx = Math.cos(fa) * speed * fm * 0.50;
+        vy = Math.sin(fa) * speed * fm;
+      } else {
+        var v = sampler ? sampler(i, count) : shapeVec(shape || "sphere", i, count);
+        var wob = 0.88 + Math.random() * 0.26;
+        vx = v.ux * speed * v.m * wob;
+        vy = v.uy * speed * v.m * wob;
+      }
       sparks.push({
         x: x, y: y, px: x, py: y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
+        vx: vx, vy: vy,
         life: 1,
-        dec: 0.0045 + Math.random() * 0.005,
-        c: multi ? fxPalette[(Math.random() * fxPalette.length) | 0] : (Math.random() < 0.5 ? c1 : c2),
-        w: (1.2 + Math.random() * 1.2) * Math.max(0.6, S)
+        dec: fountain ? (0.0036 + Math.random() * 0.0016)
+             : (soft ? (0.0026 + Math.random() * 0.0026) : (0.0044 + Math.random() * 0.005)),
+        c: fountain
+          ? (Math.random() < 0.12 ? "#ffffff"
+             : "hsl(" + (((fh + (Math.random() - 0.5) * 54) % 360 + 360) % 360).toFixed(0)
+               + ",100%,"
+               + (56 + Math.random() * 16).toFixed(0) + "%)")
+          : (multi
+             ? (Math.random() < 0.42
+                ? "hsl(" + (((bhue + (Math.random() - 0.5) * 110) % 360 + 360) % 360).toFixed(0)
+                  + ",100%," + (58 + Math.random() * 18).toFixed(0) + "%)"
+                : pick(pal))
+             : (Math.random() < 0.6 ? c1 : c2)),
+        w: (fountain ? (1.9 + Math.random() * 1.7) : (1.2 + Math.random() * 1.3)) * Math.max(0.6, S),
+        g: fountain ? 5.8 : (soft ? 1.9 : 1)
       });
     }
-    if (sparks.length > 760) sparks.splice(0, sparks.length - 760);
-    flashes.push({ x: x, y: y, max: 58 * Math.max(0.6, S), life: 1 });
+    if (sparks.length > 3600) sparks.splice(0, sparks.length - 3600);
+    if (!fountain && !quiet) flashes.push({ x: x, y: y, max: 58 * Math.max(0.6, S), life: 1 });
+  }
+
+  /* 巨型主烟花：单次爆开，外扩到设定半径后自然熄灭，不叠中心泛光 */
+  function megaBurst(x, y, R, shape){
+    var pal = fxColors();
+    var base = R / 46;                       /* 约 46 帧铺到目标半径 */
+    var fhue = Math.random() * 360;
+    var fhue2 = (fhue + 150) % 360;
+    var layers = [
+      { n: 320, s: 0.92, life: 0.0105, w: 2.1, hue: fhue },   /* 外层：主花瓣 */
+      { n: 200, s: 0.55, life: 0.0125, w: 2.6, hue: fhue2 },  /* 内层：亮核 */
+      { n: 120, s: 0.30, life: 0.0150, w: 3.0, hue: fhue }    /* 芯：最亮最短命 */
+    ];
+    for (var l = 0; l < layers.length; l++){
+      var L2 = layers[l];
+      for (var i = 0; i < L2.n; i++){
+        var v = shapeVec(shape || "sphere", i, L2.n);
+        var sp = base * L2.s * (0.86 + Math.random() * 0.28) * v.m;
+        sparks.push({
+          x: x, y: y, px: x, py: y,
+          vx: v.ux * sp, vy: v.uy * sp,
+          life: 1,
+          dec: L2.life + Math.random() * 0.0022,
+          c: (Math.random() < 0.22 ? pick(pal)
+              : "hsl(" + (((L2.hue + (Math.random() - 0.5) * 84) % 360 + 360) % 360).toFixed(0)
+                + ",100%," + (60 + Math.random() * 16).toFixed(0) + "%)"),
+          w: L2.w * (0.8 + Math.random() * 0.5) * Math.max(0.6, S),
+          g: 0.30
+        });
+      }
+    }
+    if (sparks.length > 4200) sparks.splice(0, sparks.length - 4200);
+  }
+
+  /* 整点：单发巨型烟花（直径约 1/4 屏）居中炸开，
+     辐射之后由内向外连续三次二次绽放，覆盖全屏、形状各异；
+     全程画在文字之下、背景之上，不挡字，也不叠中心泛光 */
+  var lastGrandHour = -1;
+
+  function gfBurst(x, y, power, shape){
+    var pal = fxColors();
+    explode(Math.max(W * 0.03, Math.min(W * 0.97, x)),
+            Math.max(H * 0.04, Math.min(H * 0.90, y)),
+            pick(pal), pick(pal), shape, power, true);
+  }
+
+  function grandFinale(){
+    var cx = W * 0.5, cy = H * 0.36;
+
+    /* ① 巨型主烟花：单发，居中，直径约 1/4 屏 */
+    var R = Math.min(W, H) * 0.22;   /* 半径≈1/4屏宽，整枚直径约 1/4 屏 */
+    launchRocket(cx, cy, 3.0, "sphere", true, R);
+
+    /* ② 二次绽放：沿主烟花辐射方向由内向外三圈，圈内形状各不相同 */
+    var shapes = SHAPE_POOL.slice(0), i, j, tmp;
+    for (i = shapes.length - 1; i > 0; i--){
+      j = (Math.random() * (i + 1)) | 0;
+      tmp = shapes[i]; shapes[i] = shapes[j]; shapes[j] = tmp;
+    }
+    var si = 0, fs = FEST_SHAPE[curFestKey];
+    function nextShape(){ var v = shapes[si % shapes.length]; si++; return v; }
+
+    var waves = [
+      { rx: 0.19, ry: 0.17, n: 6, delay: 1000, step: 90,  p: 1.45 },  /* 内圈 */
+      { rx: 0.32, ry: 0.27, n: 7, delay: 1500, step: 110, p: 1.28 },  /* 中圈 */
+      { rx: 0.45, ry: 0.36, n: 8, delay: 2100, step: 130, p: 1.12 }   /* 外圈，覆盖到四边 */
+    ];
+
+    for (var w = 0; w < waves.length; w++){
+      (function(wv, wi){
+        for (var q = 0; q < wv.n; q++){
+          (function(q){
+            var ang = (q / wv.n) * 6.28318 + Math.random() * 0.22 + wi * 0.35;
+            var px = cx + Math.cos(ang) * W * wv.rx + (Math.random() - 0.5) * W * 0.05;
+            var py = cy + Math.sin(ang) * H * wv.ry + (Math.random() - 0.5) * H * 0.05;
+            var sp = wv.p * (0.90 + Math.random() * 0.28);
+            var sh = (wi === 0 && q === 0 && fs) ? fs : nextShape();
+            setTimeout(function(){ gfBurst(px, py, sp, sh); }, wv.delay + q * wv.step);
+          })(q);
+        }
+      })(waves[w], w);
+    }
   }
 
   // 爆点避开中央文本：顶部空域 + 右侧空域
   // 只在顶部左右两侧的净空区爆开，避开中央文字与玻璃卡
   // 四角净空区：全部避开文字、玻璃卡与顶栏
+  /* 爆点限定在左右两侧空白带，避开天气模块与节日卡 */
+  /* 落点避开文字：正文两侧窄边为主，少量在中缝上方两侧 */
   var ZONES = [
-    [0.085, 0.20, 0.135, 0.205],
-    [0.80, 0.935, 0.135, 0.205],
-    [0.065, 0.21, 0.645, 0.775],
-    [0.785, 0.935, 0.645, 0.775]
+    [0.030, 0.250, 0.315, 0.385],
+    [0.750, 0.970, 0.315, 0.385],
+    [0.025, 0.115, 0.60, 0.87],
+    [0.885, 0.975, 0.60, 0.87]
   ];
   function randomLaunch(){
     var z = ZONES[(Math.random() * ZONES.length) | 0];
@@ -986,7 +1642,8 @@
       fctx.beginPath(); fctx.moveTo(r.px, r.py); fctx.lineTo(r.x, r.y); fctx.stroke();
       var dist = Math.abs(r.ty - r.y) + Math.abs(r.tx - r.x);
       if (dist < 4 || r.life <= 0){
-        explode(r.x, r.y, r.c1, r.c2);
+        if (r.mega) megaBurst(r.x, r.y, r.mega, r.shape);
+        else explode(r.x, r.y, r.c1, r.c2, r.shape, r.power, r.q);
         rockets.splice(i, 1);
       } else if (Math.random() < 0.16){
         sparks.push({
@@ -1002,7 +1659,7 @@
       p.px = p.x; p.py = p.y;
       p.vx *= 0.988;
       p.vy *= 0.988;
-      p.vy += 0.006 * Math.max(0.6, S);
+      p.vy += 0.006 * Math.max(0.6, S) * (p.g || 1);
       p.x += p.vx; p.y += p.vy;
       p.life -= p.dec;
       if (p.life <= 0){ sparks.splice(j, 1); continue; }
@@ -1107,6 +1764,15 @@
 
   /* ================= 文字渲染 ================= */
   var lastSecond = -1;
+  /* 版本号：vYY.MM.DD.构建号，构建号每次发版自动 +1 */
+  var BUILD = { y:26, m:12, d:28, n:46 };
+  (function(){
+    function p2(v){ return (v < 10 ? "0" : "") + v; }
+    function p3(v){ return ("00" + v).slice(-3); }
+    var el = $("ver");
+    if (el) el.textContent = "v" + BUILD.y + "." + p2(BUILD.m) + "." + p2(BUILD.d) + "." + p3(BUILD.n);
+  })();
+
   var elClock = $("clock"), elDayNum = $("dayNum"), elWeek = $("weekText"), elYm = $("ymText"), elLunar = $("lunarText");
   var elD = $("cdD"), elH = $("cdH"), elM = $("cdM"), elS = $("cdS");
   var elFestName = $("festName"), elFestSub = $("festSub"), elFestIcon = $("festIcon");
@@ -1202,6 +1868,7 @@
       lastDayKey = dayKey;
       applyTheme(FEST_META[forceKey] || FEST_META[nxt.key]);
       setDeco(forceKey || nxt.key);
+      try { refreshDecor(p); } catch(e){}
 
       elFestName.textContent = nxt.name;
       elFestIcon.innerHTML = iconOf(nxt.key);
@@ -1305,6 +1972,10 @@
     if (dm && dm.sunrise && dm.sunrise[0]){
       elMRise.textContent = (dm.sunrise[0] || "").slice(11, 16) || "--:--";
       elMSet.textContent = (dm.sunset[0] || "").slice(11, 16) || "--:--";
+      var _sr = hhmm2min(dm.sunrise[0]), _ss = hhmm2min(dm.sunset[0]);
+      if (_sr !== null) sunRiseMin = _sr;
+      if (_ss !== null) sunSetMin = _ss;
+      applyDaylight();
     }
   }
 
@@ -1419,14 +2090,19 @@
     burstHere(e.clientX - rect.left, e.clientY - rect.top);
   });
 
-  var btn = $("fireBtn");
-  btn.addEventListener("click", function(e){
-    e.stopPropagation();
-    for (var i = 0; i < 3; i++){
+  /* 一次「燃放烟花」= 5 枚小烟花依次升空；整点与按钮共用同一套动作 */
+  function fireVolley(){
+    for (var i = 0; i < 5; i++){
       setTimeout(function(){
-        launchRocket(W * (0.1 + Math.random() * 0.8), H * (0.04 + Math.random() * 0.16));
-      }, i * 220);
+        launchRocket(W * (0.10 + Math.random() * 0.80), H * (0.10 + Math.random() * 0.30), 1.2);
+      }, i * 200);
     }
+  }
+
+  var btn = $("fireBtn");
+  if (btn) btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    fireVolley();
   });
 
   var rzTimer = null;
@@ -1447,8 +2123,15 @@
   setTimeout(function(){ randomLaunch(); }, 3200);
 
   var lastMinute = -1;
+  var lastHourShot = bjParts(nowMs()).hh;   /* 启动时不在整点补放 */
   setInterval(function(){
     var p = bjParts(nowMs());
+    /* 每个整点像按两次「燃放烟花」按钮：第一轮立刻，间隔 1.6 秒再来一轮 */
+    if (p.mm === 0 && p.hh !== lastHourShot){
+      lastHourShot = p.hh;
+      fireVolley();
+      setTimeout(fireVolley, 1600);
+    }
     if (p.mm !== lastMinute){
       if (lastMinute !== -1){
         randomLaunch();
