@@ -186,7 +186,7 @@
 
   .ctitle{font-size:36px;font-weight:800;letter-spacing:.02em;line-height:1;color:#F5F9FD;margin-left:14px}
   .ctitle em{
-    font-family:var(--num);font-style:normal;font-weight:800;font-size:1.06em;
+    font-family:var(--num);font-style:normal;font-weight:800;font-size:1.9em;line-height:1.05;
     color:#F23645;color:var(--accent);letter-spacing:.01em;
   }
 
@@ -197,6 +197,8 @@
     font-variant-numeric:tabular-nums;
   }
   .bignum span{font-size:21px;color:rgba(242,246,251,0.55);letter-spacing:.14em;margin-left:8px}
+  .bignum.today b{font-size:52px;line-height:1.16;letter-spacing:.02em}
+  .bignum.today span{display:none}
 
   .csub{display:flex;align-items:center;justify-content:center;margin-top:14px}
   .csub-t{font-size:16px;color:rgba(242,246,251,0.55);letter-spacing:.05em}
@@ -357,7 +359,7 @@
   /* ③ 节日 */
   .festmod{
     flex:none;display:flex;align-items:center;justify-content:center;
-    width:1000px;padding:6px 22px;border-radius:22px;
+    width:1120px;padding:4px 24px;border-radius:22px;
     background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.09);
   }
@@ -367,12 +369,13 @@
   .fm-date{text-decoration:none;white-space:nowrap;
     font-size:13px;color:rgba(242,246,251,0.60);letter-spacing:.05em;
     margin-top:4px;margin-left:14px}
-  .ficon{width:42px;height:42px;border-radius:12px}
+  .ficon{width:48px;height:48px;border-radius:14px}
   .ficon.sm{width:42px;height:42px;border-radius:12px}
-  .ctitle{font-size:30px;font-weight:700;line-height:1.15;margin-left:14px}
+  .ctitle{font-size:30px;font-weight:700;line-height:1.15;margin-left:16px}
   .bignum{margin-left:16px;line-height:1}
-  .bignum b{font-size:78px}
-  .bignum span{font-size:22px;margin-left:7px}
+  .bignum b{font-size:88px}
+  .bignum.today b{font-size:56px;line-height:1.12}
+  .bignum span{font-size:24px;margin-left:8px}
   .fm-sep{width:1px;height:48px;margin:0 28px;flex:none;
     background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0))}
   .nextcard{display:flex;align-items:center;width:auto;padding:0;text-align:left;
@@ -381,15 +384,15 @@
   .nextcard{align-items:center}
   .nc-txt strong{font-size:30px;font-weight:700;line-height:1.15}
   .nc-txt s{font-size:17px;margin-top:5px}
-  .nc-days b{font-size:48px;line-height:1}
-  .nc-days span{font-size:20px}
+  .nc-days b{font-size:58px;line-height:1}
+  .nc-days span{font-size:22px}
 
-  .fm-date{font-size:17px;margin-top:5px}
-  .fire-btn{font-size:19px;padding:5px 16px;margin-left:14px}
+  .fm-date{font-size:20px;margin-top:5px}
+  .fire-btn{font-size:18px;padding:3px 16px;margin-left:14px}
 
   /* ④ 诗句 */
   .poem{margin-top:11px}
-  .poem-t{font-size:40px;line-height:1.16}
+  .poem-t{font-size:37px;line-height:1.16}
   .poem-s{font-size:19px;margin-left:16px}
 
   /* 底部：年度进度 + 版本 */
@@ -413,84 +416,78 @@
   .bottom > * + *{margin-top:14px}
 
 
-  @media (orientation:portrait) and (max-width:860px){
-    .stage{
-      width:100vw;height:100vh;height:100dvh;
-      border-radius:0;box-shadow:none;
-    }
-    .deco{display:none}
-    .frame{
-      left:0;top:0;width:100%;height:100%;margin:0;
-      -webkit-transform:none;transform:none;
-      padding:1.6vh 4.5vw;
-    }
-    .topbar{height:auto;flex-direction:column;align-items:stretch}
-    .tb-left{justify-content:space-between}
-    .tb-note{display:inline;font-size:2.7vw;letter-spacing:.14em}
-    .badge{font-size:2.9vw;padding:.7vh 3vw}
-    .badge i{width:1.5vw;height:1.5vw}
-    .tb-left > * + *{margin-left:3vw}
+  /* ============ 竖屏（1080 宽设计画布，高度随屏幕自适应，整屏填满） ============ */
+  body.p .stage{border-radius:0;box-shadow:none}
+  body.p .frame{padding:44px 58px}
+  body.p .topbar{height:auto;align-self:stretch;margin-top:0}
+  body.p .badge{font-size:22px;padding:6px 17px}
+  body.p .badge i{width:10px;height:10px}
+  body.p .tb-note{font-size:22px;letter-spacing:.14em}
+  body.p .tb-left > * + *{margin-left:14px}
 
-    /* 天气模块 */
-    .wxmod{width:100%;margin-top:1.2vh;padding:1.6vh 3.4vw;border-radius:4vw}
-    .wx-main > * + *{margin-left:2.4vw}
-    .wicon{width:8.4vw;height:8.4vw}
-    .wx-city{display:none}
-    .wx-desc{font-size:5.6vw}
-    .wx-therm b{font-size:11vw}
-    .wx-therm i{font-size:4vw;margin-left:.6vw}
-    .wx-therm s{font-size:3.2vw;margin-left:2.4vw}
-    .wx-line{margin-top:1vh;flex-wrap:wrap;line-height:1.7}
-    .wmi{font-size:2.9vw}
-    .wmi b{font-size:3.1vw}
-    .wsep{margin:0 2.2vw}
+  /* ①天气：竖屏单卡通栏 */
+  body.p .wxmod{width:964px;padding:16px 24px;border-radius:26px}
+  body.p .wx-main{align-items:baseline}
+  body.p .wx-main > * + *{margin-left:18px}
+  body.p .wx-main .wicon{align-self:center}
+  body.p .wicon{width:60px;height:60px}
+  body.p .wx-city{font-size:24px;letter-spacing:.12em}
+  body.p .wx-desc{font-size:36px}
+  body.p .wx-therm b{font-size:96px}
+  body.p .wx-therm i{font-size:30px;margin-left:5px}
+  body.p .wx-therm s{font-size:24px;margin-left:16px}
+  body.p .wx-line{margin-top:10px}
+  body.p .wmi{font-size:22px}
+  body.p .wmi b{font-size:23px}
+  body.p .wsep{margin:0 11px}
 
-    /* 时间 */
-    .mid{flex:1;width:100%;padding:0}
-    .time-block{width:100%;padding:1.2vh 0}
-    .bigtime{font-size:14.5vw}
-    .daterow{margin-top:1vh;flex-wrap:wrap}
-    .dr-main{flex-wrap:wrap}
-    .btnrow{margin-top:1vh}
-    .daterow .day{font-size:6vw}
-    .daterow .wk{font-size:3.4vw;margin-left:1.6vw}
-    .daterow .sep{margin:0 2vw;width:.8vw;height:.8vw}
-    .daterow .ym,.daterow .lun{font-size:3.3vw}
+  /* ②时间：通栏，时钟居中 */
+  body.p .mid{width:1080px}
+  body.p .time-block{width:1080px}
+  body.p .bigtime{font-size:190px}
+  body.p .daterow{margin-top:18px}
+  body.p .daterow .day{font-size:50px}
+  body.p .daterow .wk{font-size:28px;margin-left:12px}
+  body.p .daterow .ym,body.p .daterow .lun{font-size:27px}
+  body.p .daterow .sep{width:6px;height:6px;margin:0 13px}
 
-    /* 节日 */
-    .bot{width:100%}
-    .festmod{width:100%;flex-direction:column;padding:1.2vh 3vw;border-radius:3.4vw}
-    .fm-cur{justify-content:center}
-    .ficon{width:7.4vw;height:7.4vw;border-radius:2vw}
-    .ficon.sm{width:5.6vw;height:5.6vw;border-radius:1.6vw}
-    .ctitle{font-size:5.4vw;margin-left:2.2vw}
-    .bignum{margin-left:2.6vw}
-    .bignum b{font-size:8.6vh}
-    .bignum span{font-size:3.2vw;margin-left:1.2vw}
-    .fm-sep{display:none}
-    .nextcard{width:100%;margin-top:1vh;justify-content:center}
-    .nc-txt{margin-right:0;align-items:center;text-align:center}
-    .nextcard > * + *{margin-left:2.4vw}
-    .nc-txt strong{font-size:3.6vw}
-    .nc-days b{font-size:4.6vw}
-    .nc-days span{font-size:2.4vw}
-    .nc-txt s{font-size:2.2vw;margin-top:.2vh}
+  /* ③按钮 */
+  body.p .fire-btn{font-size:21px;padding:7px 21px}
 
-    .fm-date{font-size:2.7vw;margin-top:.4vh}
-    .fire-btn{font-size:2.7vw;padding:.7vh 2.6vw;margin-left:2.4vw}
+  /* ④节日 */
+  body.p .festmod{width:964px;padding:16px 20px;border-radius:26px;
+    flex-direction:column;align-items:center;justify-content:center}
+  body.p .fm-cur{justify-content:center;width:100%}
+  body.p .nextcard{width:100%;justify-content:center;margin-top:0}
+  body.p .ficon{width:54px;height:54px;border-radius:16px}
+  body.p .ficon.sm{width:50px;height:50px;border-radius:14px}
+  body.p .ctitle{font-size:32px;line-height:1.15;margin-left:14px}
+  body.p .bignum{margin-left:14px}
+  body.p .bignum b{font-size:96px}
+  body.p .bignum.today b{font-size:64px;line-height:1.1}
+  body.p .bignum span{font-size:24px;margin-left:7px}
+  body.p .fm-date{font-size:20px;margin-top:6px;margin-left:12px}
+  body.p .fm-sep{width:74%;height:1px;margin:13px 0;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.2) 22%,rgba(255,255,255,.2) 78%,rgba(255,255,255,0))}
+  body.p .nextcard > * + *{margin-left:12px}
+  body.p .nc-txt strong{font-size:32px}
+  body.p .nc-txt s{font-size:18px;margin-top:6px}
+  body.p .nc-days b{font-size:68px}
+  body.p .nc-days span{font-size:22px}
 
-    /* 诗句 */
-    .poem{flex-direction:column;align-items:center;margin-top:1.2vh}
-    .poem-t{font-size:4.6vw;line-height:1.28}
-    .poem-s{font-size:2.8vw;margin-top:.4vh;margin-left:0}
+  /* ⑤诗词：竖屏两行 */
+  body.p .poem{flex-direction:column;align-items:center;text-align:center}
+  body.p .poem-t{font-size:46px;line-height:1.24}
+  body.p .poem-s{font-size:21px;margin:8px 0 0 0}
 
-    .yearbar{width:100%;margin-top:1vh}
-    .yb-k{font-size:2.6vw}
-    .yb-bar{margin:0 2vw;height:.35vh}
-    .yb-p{font-size:2.9vw}
-    .ver{font-size:2.3vw;letter-spacing:.16em;line-height:1.6}
-    .scrim{height:20%}
-  }
+  /* ⑥年过 */
+  body.p .yearbar{width:964px}
+  body.p .yb-k{font-size:20px}
+  body.p .yb-bar{margin:0 18px;height:6px}
+  body.p .yb-p{font-size:21px}
+  body.p .ver{font-size:17px;letter-spacing:.2em}
+  body.p .scrim{height:16%}
+
 </style>
 </head>
 <body>
@@ -578,10 +575,10 @@
           <div class="fm-cur">
             <span class="ficon" id="festIcon"></span>
             <span class="fm-txt">
-              <span class="ctitle">距离 <em id="festName">元旦</em></span>
+              <span class="ctitle"><span id="festPre">距离 </span><em id="festName">元旦</em></span>
               <s class="fm-date" id="festSub">2027年1月1日 · 新年的第一天</s>
             </span>
-            <span class="bignum"><b id="cdD">04</b><span>天</span></span>
+            <span class="bignum" id="bigWrap"><b id="cdD">04</b><span>天</span></span>
           </div>
           <i class="fm-sep"></i>
           <div class="nextcard" id="nextCard">
@@ -845,10 +842,11 @@
   }
 
   function nextFestival(now){
-    var py = bjParts(now).y;
-    var pool = festivalsOfYear(py).concat(festivalsOfYear(py + 1));
+    var b = bjParts(now), today = Date.UTC(b.y, b.m - 1, b.d);
+    var pool = festivalsOfYear(b.y).concat(festivalsOfYear(b.y + 1));
     for (var i = 0; i < pool.length; i++){
-      if (pool[i].ts > now) return pool[i];
+      var f = bjParts(pool[i].ts);
+      if (Date.UTC(f.y, f.m - 1, f.d) >= today) return pool[i];   /* 当天也算当前节日 */
     }
     return pool[0];
   }
@@ -1033,12 +1031,37 @@
   }
 
   /* 空白带：左右天气侧 / 左右时钟侧 / 左右节日侧 / 左右诗句侧 / 左右下角（单位 %） */
-  var BLANK_ZONES = [
+  var ZONES_LAND = [
     [4, 10, 10.5, 21],   [89.5, 10, 96, 21],    /* 天气卡两侧 */
     [3.5, 38, 10, 62],   [90, 38, 96.5, 62],    /* 时钟两侧 */
     [4, 67, 10.5, 79],   [89.5, 67, 96, 79],    /* 节日卡两侧 */
     [4.5, 84, 11, 92],   [89, 84, 95.5, 92]     /* 诗句行两侧 */
   ];
+  var BLANK_ZONES = ZONES_LAND.slice();
+
+  /* 竖屏：空白带由实测模块位置反推（模块之间的空隙 + 时钟两侧），随屏幕比例变化 */
+  function buildBlankZones(){
+    if (!PORTRAIT || !frameEl){ BLANK_ZONES = ZONES_LAND.slice(); return; }
+    var fr = frameEl.getBoundingClientRect();
+    if (!fr.height) return;
+    function band(el){
+      var r = el.getBoundingClientRect();
+      return [(r.top - fr.top) / fr.height * 100, (r.bottom - fr.top) / fr.height * 100];
+    }
+    var z = [], i, a, b;
+    for (i = 0; i < MODS.length - 1; i++){
+      if (!MODS[i] || !MODS[i + 1]) continue;
+      a = band(MODS[i])[1]; b = band(MODS[i + 1])[0];
+      if (b - a >= 3.4){
+        z.push([8, a + 0.6, 34, b - 0.6]);
+        z.push([66, a + 0.6, 92, b - 0.6]);
+      }
+    }
+    var m = band(mMid), cy = (m[0] + m[1]) / 2;
+    z.push([3, cy - 4.4, 11, cy + 4.4]);
+    z.push([89, cy - 4.4, 97, cy + 4.4]);
+    BLANK_ZONES = z;
+  }
 
   function glyphNode(svg, size, rot, dur, delay){
     var w = document.createElement("span");
@@ -1070,12 +1093,15 @@
     if (tbDecoEl){
       var clockPx = 166;
       try { clockPx = parseFloat(getComputedStyle(elClock).fontSize) || 166; } catch(e){ clockPx = 166; }
-      var s1 = Math.round(clockPx * (0.90 + R() * 0.34));
-      var s2 = Math.round(clockPx * (0.80 + R() * 0.34));
+      var f1 = PORTRAIT ? 0.36 : 0.90, f2 = PORTRAIT ? 0.30 : 0.80,
+          rf = PORTRAIT ? 0.14 : 0.34;
+      var s1 = Math.round(clockPx * (f1 + R() * rf));
+      var s2 = Math.round(clockPx * (f2 + R() * rf));
       var gA = glyphNode(lib[take()], s1, -8 + R() * 16, 9 + R() * 3, -R() * 8);
       var gB = glyphNode(lib[take()], s2, -8 + R() * 16, 9 + R() * 3, -R() * 8);
-      gA.style.left = "-3%";  gA.style.top = "50%"; gA.style.marginTop = (-s1 / 2) + "px";
-      gB.style.right = "-3%"; gB.style.top = "50%"; gB.style.marginTop = (-s2 / 2) + "px";
+      var side = PORTRAIT ? "4.2%" : "-3%";
+      gA.style.left = side;   gA.style.top = "50%"; gA.style.marginTop = (-s1 / 2) + "px";
+      gB.style.right = side;  gB.style.top = "50%"; gB.style.marginTop = (-s2 / 2) + "px";
       gA.style.opacity = (0.18 + R() * 0.05).toFixed(2);
       gB.style.opacity = (0.17 + R() * 0.05).toFixed(2);
       tbDecoEl.innerHTML = "";
@@ -1096,7 +1122,8 @@
         var size = Math.round(58 + R() * 54);
         var g = glyphNode(lib[take()], size, -12 + R() * 24, 7 + R() * 4, -R() * 9);
         /* 落在空白带内，同时保证整枚图形不越出画面被裁掉 */
-        var hw = size / 2 / 14.4, hh = size / 2 / 8.1;
+        var fW = (frameEl && frameEl.offsetWidth) || 1440, fH = (frameEl && frameEl.offsetHeight) || 810;
+        var hw = size / 2 / (fW / 100), hh = size / 2 / (fH / 100);
         var cx = Math.min(Math.max(Z[0] + R() * (Z[2] - Z[0]), hw + 0.6), 99.4 - hw);
         var cy = Math.min(Math.max(Z[1] + R() * (Z[3] - Z[1]), hh + 0.6), 99.4 - hh);
         g.style.left = cx.toFixed(2) + "%";
@@ -1140,7 +1167,7 @@
     stage.style.setProperty("--accent-line", hexA(m.color, 0.34));
     document.documentElement.style.setProperty("--page-bg", m.sky[1]);
     if (m.stars) starTints = m.stars;
-    if (m.fx) fxPalette = m.fx;
+    if (m.fx){ fxPalette = m.fx; buildFestHues(); }
     paintSky(m.sky);
     if (stars.length) buildStars();
     try { applyDaylight(); } catch(e){}
@@ -1181,7 +1208,66 @@
     ["山重水复疑无路，柳暗花明又一村。", "宋 · 陆游《游山西村》"],
     ["人生代代无穷已，江月年年望相似。", "唐 · 张若虚《春江花月夜》"]
   ];
-  var poemIdx = -1;
+  /* 诗句也按节日挂钩：每个节日一套专属诗选，仍每小时换一句、同一天不重复 */
+  var POEM_BY_FEST = {
+    yuandan: [
+      ["爆竹声中一岁除，春风送暖入屠苏。", "宋 · 王安石《元日》"],
+      ["千门万户曈曈日，总把新桃换旧符。", "宋 · 王安石《元日》"],
+      ["故岁今宵尽，明年明日催。", "唐 · 史青《应诏赋得除夜》"],
+      ["一年将尽夜，万里未归人。", "唐 · 戴叔伦《除夜宿石头驿》"],
+      ["乡心新岁切，天畔独潸然。", "唐 · 刘长卿《新年作》"],
+      ["半盏屠苏犹未举，灯前小草写桃符。", "宋 · 陆游《除夜雪》"]
+    ],
+    chunjie: [
+      ["千门万户曈曈日，总把新桃换旧符。", "宋 · 王安石《元日》"],
+      ["儿童强不睡，相守夜欢哗。", "宋 · 苏轼《守岁》"],
+      ["守岁家家应未卧，相思那得梦魂来。", "唐 · 孟浩然《除夜有怀》"],
+      ["天地风霜尽，乾坤气象和。", "元 · 叶颙《己酉新正》"],
+      ["律转鸿钧佳气同，肩摩毂击乐融融。", "清 · 叶燮《迎春》"],
+      ["无复屠苏梦，挑灯夜未央。", "宋 · 文天祥《除夜》"]
+    ],
+    qingming: [
+      ["清明时节雨纷纷，路上行人欲断魂。", "唐 · 杜牧《清明》"],
+      ["天街小雨润如酥，草色遥看近却无。", "唐 · 韩愈《早春呈水部张十八员外》"],
+      ["竹外桃花三两枝，春江水暖鸭先知。", "宋 · 苏轼《惠崇春江晚景》"],
+      ["等闲识得东风面，万紫千红总是春。", "宋 · 朱熹《春日》"],
+      ["不知细叶谁裁出，二月春风似剪刀。", "唐 · 贺知章《咏柳》"],
+      ["春色满园关不住，一枝红杏出墙来。", "宋 · 叶绍翁《游园不值》"]
+    ],
+    laodong: [
+      ["锄禾日当午，汗滴禾下土。", "唐 · 李绅《悯农》"],
+      ["谁知盘中餐，粒粒皆辛苦。", "唐 · 李绅《悯农》"],
+      ["晨兴理荒秽，带月荷锄归。", "东晋 · 陶渊明《归园田居》"],
+      ["采得百花成蜜后，为谁辛苦为谁甜。", "唐 · 罗隐《蜂》"],
+      ["昼出耘田夜绩麻，村庄儿女各当家。", "宋 · 范成大《四时田园杂兴》"],
+      ["千磨万击还坚劲，任尔东西南北风。", "清 · 郑燮《竹石》"]
+    ],
+    duanwu: [
+      ["节分端午自谁言，万古传闻为屈原。", "唐 · 文秀《端午》"],
+      ["彩线轻缠红玉臂，小符斜挂绿云鬟。", "宋 · 苏轼《浣溪沙 · 端午》"],
+      ["五月五日午，赠我一枝艾。", "宋 · 文天祥《端午即事》"],
+      ["竞渡深悲千载冤，忠魂一去讵能还。", "宋 · 张耒《和端午》"],
+      ["国亡身殒今何有，只留离骚在世间。", "宋 · 张耒《和端午》"],
+      ["粽包分两髻，艾束著危冠。", "宋 · 陆游《乙卯重五诗》"]
+    ],
+    zhongqiu: [
+      ["但愿人长久，千里共婵娟。", "宋 · 苏轼《水调歌头》"],
+      ["海上生明月，天涯共此时。", "唐 · 张九龄《望月怀远》"],
+      ["露从今夜白，月是故乡明。", "唐 · 杜甫《月夜忆舍弟》"],
+      ["今夜月明人尽望，不知秋思落谁家。", "唐 · 王建《十五夜望月》"],
+      ["举头望明月，低头思故乡。", "唐 · 李白《静夜思》"],
+      ["西北望乡何处是，东南见月几回圆。", "唐 · 白居易《八月十五日夜湓亭望月》"]
+    ],
+    guoqing: [
+      ["长风破浪会有时，直挂云帆济沧海。", "唐 · 李白《行路难》"],
+      ["会当凌绝顶，一览众山小。", "唐 · 杜甫《望岳》"],
+      ["人生自古谁无死，留取丹心照汗青。", "宋 · 文天祥《过零丁洋》"],
+      ["苟利国家生死以，岂因祸福避趋之。", "清 · 林则徐《赴戍登程口占示家人》"],
+      ["但使龙城飞将在，不教胡马度阴山。", "唐 · 王昌龄《出塞》"],
+      ["王师北定中原日，家祭无忘告乃翁。", "宋 · 陆游《示儿》"]
+    ]
+  };
+  var poemIdx = -1, poemSig = "";
 
   /* ================= 星空 ================= */
   var stars = [], meteors = [], glowSprite = null;
@@ -1266,6 +1352,41 @@
   /* ================= 烟花 ================= */
   var rockets = [], sparks = [], flashes = [];
   var fxPalette = ["#FFD84D","#FF9A3C","#FF5C6E","#FF7FB0","#5FE6FF","#B58BFF","#FFF0B8","#FFFFFF"];
+  var festHues = [];      /* 当前节日的烟花主色相，换节日即整体换色 */
+
+  function hexHue(h){
+    h = String(h || "").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (h.length < 6) return -1;
+    var r = parseInt(h.substr(0, 2), 16) / 255,
+        g = parseInt(h.substr(2, 2), 16) / 255,
+        b = parseInt(h.substr(4, 2), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!d || d < 0.10) return -1;                 /* 近白/近灰不参与色相 */
+    var hue;
+    if (mx === r) hue = ((g - b) / d) % 6;
+    else if (mx === g) hue = (b - r) / d + 2;
+    else hue = (r - g) / d + 4;
+    hue *= 60;
+    if (hue < 0) hue += 360;
+    return hue;
+  }
+  function buildFestHues(){
+    var out = [], i, h;
+    for (i = 0; i < fxPalette.length; i++){
+      h = hexHue(fxPalette[i]);
+      if (h >= 0) out.push(h);
+    }
+    festHues = out.length ? out : [0];
+  }
+  function festHue(){
+    if (!festHues.length) return Math.random() * 360;
+    return festHues[Math.floor(Math.random() * festHues.length)];
+  }
+  function hueStr(h, jit, l0, l1){
+    var v = ((h + (Math.random() - 0.5) * (jit || 0)) % 360 + 360) % 360;
+    return "hsl(" + v.toFixed(0) + ",100%," + (l0 + Math.random() * (l1 - l0)).toFixed(0) + "%)";
+  }
   /* 通用花色调色板：与节日色混合，保证每次绽放颜色不重复 */
   var fxBase = ["#FFFFFF","#FFF3C4","#FFD166","#FF8A65","#FF6B9D","#7BE0FF","#8CE99A","#B79BFF","#FFE066","#5FD3F3"];
   /* 每个节日的招牌绽放形状 */
@@ -1275,10 +1396,11 @@
   };
   var SHAPE_POOL = ["ring","sphere","star","heart","flower","willow","palm"];
   function pick(a){ return a[(Math.random() * a.length) | 0]; }
+  /* 烟花取色：只吃当前节日配色，不再混入通用冷色（青/绿/紫） */
   function fxColors(){
     var m = FEST_META[curFestKey];
-    var base = (m && m.fx) ? m.fx.slice(0) : [];
-    return base.concat(fxBase);
+    if (m && m.fx && m.fx.length) return m.fx.slice(0);
+    return fxBase.slice(0);
   }
   var TAU = 6.28318;
   /* ---------- 轮廓形状库：动物 / 植物 / 物品 / 几何，坐标归一化到 ±1（y 向下） ---------- */
@@ -1372,22 +1494,22 @@
 
   /* 节日优先形状（尽量与节日关联）；通用形状兜底；罕见形状偶尔作为突发出现 */
   var FEST_SHAPES = {
-    yuandan : ["star5","ring","sphere","blossom","heart","spiral"],
-    chunjie : ["blossom","fish","ring","star5","sphere","heart"],
-    qingming: ["leaf","umbrella","willow","sphere","ring","blossom"],
-    laodong : ["gear","star5","sphere","ring","blossom","triangle"],
-    duanwu  : ["fish","sphere","ring","leaf","blossom","heart"],
-    zhongqiu: ["moon","rabbit","blossom","sphere","ring","leaf"],
-    guoqing : ["star5","star8","ring","sphere","spiral","gear"]
+    yuandan : ["star5","star8","ring","blossom","flower","heart","spiral"],
+    chunjie : ["blossom","flower","fish","ring","heart","sphere","star5"],
+    qingming: ["leaf","umbrella","willow","tree","blossom","ring","sphere"],
+    laodong : ["gear","star5","triangle","ring","sphere","blossom","spiral"],
+    duanwu  : ["fish","leaf","ring","sphere","blossom","heart","triangle"],
+    zhongqiu: ["moon","rabbit","blossom","flower","ring","sphere","leaf"],
+    guoqing : ["star5","star8","gear","ring","sphere","spiral","triangle"]
   };
   var COMMON_SHAPES = ["sphere","ring","star5","heart","blossom","willow","palm","triangle","star8","spiral","gear"];
   var EXOTIC_SHAPES = ["butterfly","fish","rabbit","leaf","tree","umbrella","moon","heart","blossom","spiral"];
 
+  /* 烟花形状全部与节日挂钩：只从本节日的专属形状里取 */
   function chooseShape(){
-    var r = Math.random(), fs = FEST_SHAPES[curFestKey];
-    if (fs && r < 0.58) return pick(fs);          /* 与节日关联 */
-    if (r < 0.82) return pick(COMMON_SHAPES);     /* 通用花型 */
-    return pick(EXOTIC_SHAPES);                   /* 突发性的动物/植物/物品 */
+    var fs = FEST_SHAPES[curFestKey];
+    if (fs && fs.length) return pick(fs);
+    return pick(COMMON_SHAPES);
   }
 
   function shapeVec(shape, i, count){
@@ -1462,8 +1584,8 @@
       : (0.64 + Math.random() * 0.52) * Math.max(0.5, S) * power;
     var soft = !fountain && (shape === "willow" || shape === "palm");
     var sampler = fountain ? null : shapeSampler(shape);   /* 轮廓形状：动物/植物/物品/几何 */
-    var bhue = Math.random() * 360;                        /* 每枚一个主色相，粒子在其附近游走 */
-    var fh = Math.random() * 360;                          /* 每枚喷泉一个主色相，粒子在其附近游走 */
+    var bh1 = festHue(), bh2 = festHue();                  /* 每枚主色相取自节日配色 */
+    var fh = festHue();                                    /* 喷泉也吃节日主色 */
     var fp2 = pick(pal);
     for (var i = 0; i < count; i++){
       var vx, vy;
@@ -1486,14 +1608,10 @@
         dec: fountain ? (0.0036 + Math.random() * 0.0016)
              : (soft ? (0.0026 + Math.random() * 0.0026) : (0.0044 + Math.random() * 0.005)),
         c: fountain
-          ? (Math.random() < 0.12 ? "#ffffff"
-             : "hsl(" + (((fh + (Math.random() - 0.5) * 54) % 360 + 360) % 360).toFixed(0)
-               + ",100%,"
-               + (56 + Math.random() * 16).toFixed(0) + "%)")
+          ? (Math.random() < 0.12 ? "#ffffff" : hueStr(fh, 30, 56, 72))
           : (multi
              ? (Math.random() < 0.42
-                ? "hsl(" + (((bhue + (Math.random() - 0.5) * 110) % 360 + 360) % 360).toFixed(0)
-                  + ",100%," + (58 + Math.random() * 18).toFixed(0) + "%)"
+                ? hueStr(Math.random() < 0.5 ? bh1 : bh2, 46, 58, 76)
                 : pick(pal))
              : (Math.random() < 0.6 ? c1 : c2)),
         w: (fountain ? (1.9 + Math.random() * 1.7) : (1.2 + Math.random() * 1.3)) * Math.max(0.6, S),
@@ -1508,8 +1626,8 @@
   function megaBurst(x, y, R, shape){
     var pal = fxColors();
     var base = R / 46;                       /* 约 46 帧铺到目标半径 */
-    var fhue = Math.random() * 360;
-    var fhue2 = (fhue + 150) % 360;
+    var fhue = festHue();
+    var fhue2 = festHue();
     var layers = [
       { n: 320, s: 0.92, life: 0.0105, w: 2.1, hue: fhue },   /* 外层：主花瓣 */
       { n: 200, s: 0.55, life: 0.0125, w: 2.6, hue: fhue2 },  /* 内层：亮核 */
@@ -1525,9 +1643,7 @@
           vx: v.ux * sp, vy: v.uy * sp,
           life: 1,
           dec: L2.life + Math.random() * 0.0022,
-          c: (Math.random() < 0.22 ? pick(pal)
-              : "hsl(" + (((L2.hue + (Math.random() - 0.5) * 84) % 360 + 360) % 360).toFixed(0)
-                + ",100%," + (60 + Math.random() * 16).toFixed(0) + "%)"),
+          c: (Math.random() < 0.22 ? pick(pal) : hueStr(L2.hue, 42, 60, 76)),
           w: L2.w * (0.8 + Math.random() * 0.5) * Math.max(0.6, S),
           g: 0.30
         });
@@ -1687,33 +1803,120 @@
   /* ================= 画布 ================= */
   var frameEl = document.querySelector(".frame");
   var DESIGN_W = 1440, DESIGN_H = 810;
+  var PW = 1080;                 /* 竖屏设计画布宽 */
+  var PORTRAIT = false;
+  var mTopbar = document.querySelector(".frame > .topbar"),
+      mWx     = document.querySelector(".frame > .wxmod"),
+      mMid    = document.querySelector(".frame > .mid"),
+      mBtn    = document.querySelector(".frame > .btnrow"),
+      mFest   = document.querySelector(".frame > .festmod"),
+      mPoem   = document.querySelector(".frame > .poem"),
+      mYear   = document.querySelector(".frame > .yearbar"),
+      mVer    = document.querySelector(".frame > .ver");
+  var MODS = [mTopbar, mWx, mMid, mBtn, mFest, mPoem, mYear, mVer];
+  var layoutHsSum = 0;
 
-  function isPortrait(){
-    return !!(window.matchMedia && window.matchMedia("(orientation:portrait) and (max-width:860px)").matches);
+  function vpSize(){
+    return {
+      w: window.innerWidth || document.documentElement.clientWidth || 1280,
+      h: window.innerHeight || document.documentElement.clientHeight || 720
+    };
   }
-  // 不再依赖 aspect-ratio / min()：直接给舞台算像素尺寸
+  function isPortrait(){
+    var v = vpSize();
+    return v.h > v.w * 1.02;
+  }
+  // 舞台铺满可视区：横屏按 16:9 收边，竖屏满铺
   function sizeStage(){
-    var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-    var vh = window.innerHeight || document.documentElement.clientHeight || 720;
-    var w, h;
-    if (isPortrait()){ w = vw; h = vh; }
-    else { w = Math.min(vw, vh * 16 / 9); h = w * 9 / 16; }
+    var v = vpSize(), w, h;
+    if (isPortrait()){ w = v.w; h = v.h; }
+    else { w = Math.min(v.w, v.h * 16 / 9); h = w * 9 / 16; }
     stage.style.width = Math.round(w) + "px";
     stage.style.height = Math.round(h) + "px";
   }
-  // 老内核没有 transform 前缀与 var() 时同样生效：直接写内联 transform
+  // 竖屏：画布宽固定 1080，高度按屏幕比例算，缩放后正好整屏填满（无黑边）
   function fitFrame(){
     if (!frameEl) return;
-    if (isPortrait()){
-      frameEl.style.webkitTransform = "";
-      frameEl.style.transform = "";
+    var i, v = vpSize();
+    PORTRAIT = isPortrait();
+    document.body.className = PORTRAIT ? "p" : "";
+    if (PORTRAIT){
+      var k = Math.max(0.2, v.w / PW);
+      var fh = Math.round(v.h / k);
+      frameEl.style.width = PW + "px";
+      frameEl.style.height = fh + "px";
+      frameEl.style.marginLeft = (-PW / 2) + "px";
+      frameEl.style.marginTop = (-fh / 2) + "px";
+      frameEl.style.webkitTransformOrigin = "center center";
+      frameEl.style.transformOrigin = "center center";
+      var t1 = "scale(" + k.toFixed(4) + ")";
+      frameEl.style.webkitTransform = t1;
+      frameEl.style.transform = t1;
+      layoutPortrait(fh);
       return;
     }
-    var k = Math.min(stage.clientWidth / DESIGN_W, stage.clientHeight / DESIGN_H);
-    k = Math.max(0.2, Math.min(4, k));
-    var v = "scale(" + k.toFixed(4) + ")";
-    frameEl.style.webkitTransform = v;
-    frameEl.style.transform = v;
+    frameEl.style.width = DESIGN_W + "px";
+    frameEl.style.height = DESIGN_H + "px";
+    frameEl.style.marginLeft = (-DESIGN_W / 2) + "px";
+    frameEl.style.marginTop = (-DESIGN_H / 2) + "px";
+    for (i = 0; i < MODS.length; i++) if (MODS[i]) MODS[i].style.marginTop = "";
+    var k2 = Math.min(stage.clientWidth / DESIGN_W, stage.clientHeight / DESIGN_H);
+    k2 = Math.max(0.2, Math.min(4, k2));
+    var t2 = "scale(" + k2.toFixed(4) + ")";
+    frameEl.style.webkitTransform = t2;
+    frameEl.style.transform = t2;
+    layoutLandscape();
+  }
+
+  // 横屏：上方保持既定留白，下方五段按实际高度均分（字号调整不会溢出）
+  function layoutLandscape(){
+    var fh = DESIGN_H, PB = 11, i, sum = 0;
+    for (i = 3; i < MODS.length; i++) if (MODS[i]) MODS[i].style.marginTop = "0px";
+    var bottom = mMid ? (mMid.offsetTop + mMid.offsetHeight) : 0;
+    for (i = 3; i < MODS.length; i++) sum += MODS[i] ? MODS[i].offsetHeight : 0;
+    var g = (fh - PB - bottom - sum) / 5;
+    if (g < 5) g = 5;
+    for (i = 3; i < MODS.length; i++) if (MODS[i]) MODS[i].style.marginTop = g.toFixed(1) + "px";
+    layoutHsSum = sum;
+    buildBlankZones();
+  }
+
+  // 竖屏六模块纵向排布：时间模块严格居中，上方 2 段、下方 5 段各自等距
+  function layoutPortrait(fh){
+    var PT = 44, PB = 44, i, els = MODS, hs = [], sum = 0, pass, gA = 0, gB = 0;
+    // 三轮迭代：字号/换行在真实布局下会有几像素浮动，量两次才能收敛
+    for (pass = 0; pass < 3; pass++){
+      for (i = 0; i < els.length; i++) if (els[i]) els[i].style.marginTop = "0px";
+      sum = 0;
+      for (i = 0; i < els.length; i++){
+        hs[i] = els[i] ? els[i].offsetHeight : 0;
+        sum += hs[i];
+      }
+      gA = (fh / 2 - PT - hs[0] - hs[1] - hs[2] / 2) / 2;
+      var avail = fh - PT - PB - sum;
+      gB = (avail - 2 * gA) / 5;
+      if (gB < 8){ gB = 8; gA = (avail - 5 * gB) / 2; }
+      if (gA < 6) gA = 6;
+      if (els[1]) els[1].style.marginTop = gA + "px";
+      if (els[2]) els[2].style.marginTop = gA + "px";
+      for (i = 3; i < els.length; i++) if (els[i]) els[i].style.marginTop = gB + "px";
+    }
+    layoutHsSum = sum;
+    buildBlankZones();
+    if (curDecoKey || curFestKey){ lastDecoHour = -1; refreshDecor(bjParts(nowMs())); }
+  }
+
+  // 竖屏：文案/字号变化会让模块高度浮动几像素，检测到就重排一次
+  function portraitCheck(){
+    if (!frameEl) return;
+    var s = 0, i;
+    if (PORTRAIT){
+      for (i = 0; i < MODS.length; i++) if (MODS[i]) s += MODS[i].offsetHeight;
+      if (Math.abs(s - layoutHsSum) > 0.6) layoutPortrait(frameEl.offsetHeight || 1781);
+    } else {
+      for (i = 3; i < MODS.length; i++) if (MODS[i]) s += MODS[i].offsetHeight;
+      if (Math.abs(s - layoutHsSum) > 0.6) layoutLandscape();
+    }
   }
 
   function resizeCanvas(){
@@ -1765,7 +1968,7 @@
   /* ================= 文字渲染 ================= */
   var lastSecond = -1;
   /* 版本号：vYY.MM.DD.构建号，构建号每次发版自动 +1 */
-  var BUILD = { y:26, m:12, d:28, n:49 };
+  var BUILD = { y:26, m:12, d:28, n:54 };
   (function(){
     function p2(v){ return (v < 10 ? "0" : "") + v; }
     function p3(v){ return ("00" + v).slice(-3); }
@@ -1775,7 +1978,7 @@
 
   var elClock = $("clock"), elDayNum = $("dayNum"), elWeek = $("weekText"), elYm = $("ymText"), elLunar = $("lunarText");
   var elD = $("cdD"), elH = $("cdH"), elM = $("cdM"), elS = $("cdS");
-  var elFestName = $("festName"), elFestSub = $("festSub"), elFestIcon = $("festIcon");
+  var elFestName = $("festName"), elFestSub = $("festSub"), elFestIcon = $("festIcon"), elFestPre = $("festPre"), bigWrap = $("bigWrap");
   var elNextIcon = $("nextIcon"), elNextName = $("nextName"), elNextDate = $("nextDate"), elNextDays = $("nextDays");
   var elStPct = $("stPct"), elBar = $("barFill");
   var elMRise = $("mRise"), elMSet = $("mSet"), elMWeek = $("mWeek");
@@ -1814,12 +2017,15 @@
     // 诗句
     var start = Date.UTC(p.y, 0, 1);
     var dayOfYear = Math.round((Date.UTC(p.y, p.m - 1, p.d) - start) / 86400000) + 1;
-    // 一小时一句：全年每小时换一首，同一天不重复
-    var idx = (p.y * 97 + dayOfYear * 24 + p.hh) % POEMS.length;
-    if (idx !== poemIdx){
+    // 一小时一句：只在本节日诗选里轮换，同一天不重复
+    var plist = POEM_BY_FEST[curFestKey] || POEMS;
+    var idx = (p.y * 97 + dayOfYear * 24 + p.hh) % plist.length;
+    var psig = (curFestKey || "") + "#" + idx;
+    if (psig !== poemSig){
+      poemSig = psig;
       poemIdx = idx;
-      elPoemT.textContent = "「" + POEMS[idx][0] + "」";
-      elPoemS.textContent = "—— " + POEMS[idx][1];
+      elPoemT.textContent = "「" + plist[idx][0] + "」";
+      elPoemS.textContent = "—— " + plist[idx][1];
     }
 
     // 节气 / 周数（按日更新）
@@ -1850,9 +2056,10 @@
     }
     if (!nxt) return;
     var sec = Math.floor(Math.max(0, nxt.ts - t) / 1000);
+    var gday = dayGap(nxt.ts, t);
     if (p.ss !== lastSecond2){
       lastSecond2 = p.ss;
-      elD.textContent = pad2(Math.floor(sec / 86400));
+      elD.textContent = gday <= 0 ? "今天" : pad2(Math.floor(sec / 86400));
     }
 
     // 紧随其后的节日（页面只展示这两个）
@@ -1870,6 +2077,9 @@
       setDeco(forceKey || nxt.key);
       try { refreshDecor(p); } catch(e){}
 
+      var isToday = dayGap(nxt.ts, t) === 0;
+      elFestPre.textContent = isToday ? "" : "距离 ";
+      if (bigWrap) bigWrap.className = "bignum" + (isToday ? " today" : "");
       elFestName.textContent = nxt.name;
       elFestIcon.innerHTML = iconOf(nxt.key);
       setFestTint(elFestIcon, nxt.color);
@@ -2125,6 +2335,7 @@
   var lastHourShot = bjParts(nowMs()).hh;   /* 启动时不在整点补放 */
   setInterval(function(){
     var p = bjParts(nowMs());
+    portraitCheck();
     /* 每个整点像按两次「燃放烟花」按钮：第一轮立刻，间隔 1.6 秒再来一轮 */
     if (p.mm === 0 && p.hh !== lastHourShot){
       lastHourShot = p.hh;
